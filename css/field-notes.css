@@ -1,0 +1,135 @@
+.field-notes-card .news-item__image-wrap {
+  height: auto;
+  aspect-ratio: 3 / 1;
+}
+
+.field-notes-card .cover {
+  display: block;
+  object-position: center 55%;
+}
+
+.field-notes-card .news-item__caption {
+  padding: 1.05rem 1.35rem 1.15rem;
+}
+
+.field-notes-card .news-item__caption .title {
+  font-family: "Merriweather", Georgia, serif;
+  font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+  line-height: 1.28;
+  margin-bottom: 0.45rem;
+}
+
+.field-notes-card .news-item__caption p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+.field-notes .project-header h1 {
+  max-width: 24ch;
+  font-family: "Merriweather", Georgia, serif;
+  font-size: clamp(1.85rem, 4.7vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.field-notes .project-header .dek {
+  max-width: 58ch;
+  font-size: clamp(1.06rem, 2vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.field-notes .reading {
+  max-width: 68ch;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.75;
+}
+
+.field-notes .field-note-meta,
+.field-notes .project-header .field-note-meta {
+  color: #5f6f81;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.field-notes .field-note-meta span {
+  display: block;
+}
+
+.field-notes h2,
+.field-notes h3 {
+  margin-top: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.field-notes h2 {
+  font-family: "Merriweather", Georgia, serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.field-notes h3 {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+}
+
+.field-notes section > .field-note-meta + h2 {
+  margin-top: 0;
+}
+
+.field-notes .lead,
+.field-notes blockquote {
+  font-family: "Merriweather", Georgia, serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.field-notes figure {
+  margin: 1.5rem 0;
+}
+
+.field-notes figure img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.field-notes figcaption {
+  margin-top: 0.75rem;
+  color: #5f6f81;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.field-notes .photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.field-notes .photo-pair img {
+  height: clamp(12rem, 38vw, 25rem);
+  object-fit: contain;
+}
+
+.field-notes .margin-note,
+.field-notes blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid #b6c5d5;
+}
+
+.field-notes .source-note {
+  margin-top: 2rem;
+  border-top: 1px solid #dce3eb;
+}
+
+@media (max-width: 580px) {
+  .field-notes .photo-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .field-notes .photo-pair img {
+    height: auto;
+  }
+}

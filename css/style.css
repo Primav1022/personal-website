@@ -280,6 +280,16 @@ iframe {
   -webkit-text-fill-color: transparent;
 }
 
+.profile-intro h1.title--h1 {
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #333;
+  background: none;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+}
+
 .intro-text {
   margin-bottom: 15px;
   font-size: 1.1em;
@@ -763,11 +773,10 @@ html {
   margin-left: 15px;
   margin-right: 15px;
   padding: 0;
-  width: calc(60% - 30px);
-  /* width: 100%;          确保宽度不超过父容器 */
-  max-width: 100%;      /* 限制最大宽度 */
-  box-sizing: border-box; /* 确保padding和border计入总宽度 */
-  overflow: hidden;     /* 防止内容溢出 */
+  width: calc(100% - 30px);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 @media only screen and (max-width: 992px) {
@@ -796,15 +805,15 @@ html {
 .news-item__image-wrap {
   overflow: hidden;
   border-radius: 1.25rem 1.25rem 0 0;
-  height: 14rem;
-  width: 60%;
+  height: 12rem;
+  width: 100%;
   position: relative;
 }
 
 
 @media only screen and (max-width: 992px) {
   .news-item__image-wrap {
-    height: 18rem;
+    height: 14rem;
   }
 }
 
@@ -861,7 +870,7 @@ html {
 }
 
 .news-item__caption {
-  padding: 1.875rem 1.875rem .5rem;
+  padding: 1.45rem 2rem 1.65rem;
 }
 
 @media only screen and (max-width: 580px) {
@@ -872,11 +881,364 @@ html {
 
 .news-item .title {
   font-family: "Merriweather", serif;
+  color: #44566C;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.65rem;
+}
+
+.news-item .title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.news-item .title a:hover {
+  color: #304CFD;
 }
 
 .news-item p {
   color: #5F6F81;
-  line-height: 1.5;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+/* -----------------------------------------------------------------
+    - Field Notes Post
+----------------------------------------------------------------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: #5F6F81;
+  font-size: 0.875rem;
+}
+
+.blog-article-details {
+  max-width: 1040px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 22px !important;
+}
+
+.field-post__date {
+  color: #2f7b5f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+}
+
+.field-sketchbook {
+  --paper: #f5efd9;
+  --ink: #31533f;
+  --soft-ink: #5c6d62;
+  --pencil: rgba(84, 97, 86, 0.45);
+  padding: 0.7rem;
+  color: var(--ink);
+}
+
+.field-sketchbook__cover,
+.sketch-spread,
+.field-sketchbook__ending {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, rgba(67, 92, 70, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(67, 92, 70, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 22% 14%, rgba(245, 201, 91, 0.18), transparent 22%),
+    var(--paper);
+  background-size: 26px 26px, 26px 26px, auto, auto;
+  box-shadow: 0 18px 35px rgba(82, 74, 52, 0.16);
+}
+
+.field-sketchbook__cover {
+  min-height: 17rem;
+  padding-right: 30%;
+}
+
+.field-sketchbook__cover h1 {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-family: "Merriweather", serif;
+  font-size: 2.35rem;
+  line-height: 1.25;
+}
+
+.field-sketchbook__cover p,
+.sketch-spread p,
+.field-sketchbook__ending p {
+  color: var(--soft-ink);
+  font-size: 0.94rem;
+  line-height: 1.9;
+}
+
+.sketch-label {
+  position: absolute;
+  color: #2f7b5f;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.sketch-label--cover {
+  right: 2rem;
+  top: 2rem;
+  width: 10rem;
+  border-left: 4px solid #2f7b5f;
+  padding-left: 0.6rem;
+}
+
+.sketch-mark--route {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 2rem;
+  width: 14rem;
+  height: 7rem;
+  border: 3px solid rgba(47, 123, 95, 0.35);
+  border-left: 0;
+  border-bottom: 0;
+  transform: rotate(-8deg);
+}
+
+.sketch-mark--route::before,
+.sketch-mark--route::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(47, 123, 95, 0.45);
+}
+
+.sketch-mark--route::before {
+  width: 0.7rem;
+  height: 0.7rem;
+  left: 1.2rem;
+  top: 1.8rem;
+}
+
+.sketch-mark--route::after {
+  width: 1rem;
+  height: 1rem;
+  right: 0.5rem;
+  bottom: 0.3rem;
+}
+
+.sketch-spread {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.9fr) minmax(16rem, 1.1fr);
+  gap: 1.8rem;
+  align-items: start;
+}
+
+.sketch-spread--spring {
+  grid-template-columns: minmax(16rem, 1.1fr) minmax(13rem, 0.9fr);
+}
+
+.sketch-spread__media {
+  position: relative;
+}
+
+.sketch-spread__media img {
+  display: block;
+  width: 100%;
+  max-height: 18rem;
+  object-fit: cover;
+  border: 8px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 20px rgba(82, 74, 52, 0.14);
+  transform: rotate(-1.2deg);
+}
+
+.sketch-spread--spring .sketch-spread__media img {
+  transform: rotate(1.1deg);
+}
+
+.sketch-spread__media .photo-small {
+  position: absolute;
+  right: -0.8rem;
+  bottom: -1.2rem;
+  width: 48%;
+  max-height: 8rem;
+  transform: rotate(-4deg);
+}
+
+.tape {
+  position: absolute;
+  top: -0.5rem;
+  z-index: 2;
+  width: 4.6rem;
+  height: 1.1rem;
+  background: rgba(238, 221, 150, 0.65);
+  box-shadow: 0 2px 4px rgba(82, 74, 52, 0.08);
+}
+
+.tape--left {
+  left: 1.4rem;
+  transform: rotate(-7deg);
+}
+
+.tape--right {
+  right: 1.4rem;
+  transform: rotate(8deg);
+}
+
+.sketch-date {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding-left: 0.6rem;
+  border-left: 4px solid #2f7b5f;
+  color: #2f7b5f !important;
+  font-size: 0.78rem !important;
+  font-weight: 700;
+  line-height: 1.4 !important;
+}
+
+.sketch-spread h2 {
+  color: var(--ink);
+  font-family: "Merriweather", serif;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  margin-bottom: 0.8rem;
+}
+
+.hand-note {
+  color: #6f6a58 !important;
+  font-family: "Merriweather", serif;
+  font-size: 0.85rem !important;
+  line-height: 1.6 !important;
+  transform: rotate(-4deg);
+}
+
+.hand-note--left {
+  margin: 0.9rem 0 0 1rem;
+}
+
+.hand-note--inline {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.mini-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.mini-tags span {
+  border: 1px solid rgba(47, 123, 95, 0.32);
+  border-radius: 999px;
+  padding: 0.18rem 0.55rem;
+  color: #2f7b5f;
+  font-size: 0.72rem;
+}
+
+.sketch-doodle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sketch-doodle--leaf {
+  right: 1.3rem;
+  bottom: 1.2rem;
+  width: 5.5rem;
+  height: 4rem;
+  border-bottom: 3px solid rgba(47, 123, 95, 0.32);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+}
+
+.sketch-doodle--leaf::before,
+.sketch-doodle--leaf::after {
+  content: "";
+  position: absolute;
+  width: 2.1rem;
+  height: 1rem;
+  border: 2px solid rgba(47, 123, 95, 0.3);
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 50%;
+}
+
+.sketch-doodle--leaf::before {
+  left: 0.8rem;
+  top: 1rem;
+}
+
+.sketch-doodle--leaf::after {
+  left: 2.6rem;
+  top: 0.4rem;
+}
+
+.sketch-doodle--circle {
+  left: 1.5rem;
+  bottom: 1.3rem;
+  width: 5rem;
+  height: 3.5rem;
+  border: 2px dashed rgba(116, 104, 76, 0.35);
+  border-radius: 50%;
+  transform: rotate(16deg);
+}
+
+.sketch-doodle--stitch {
+  right: 1.4rem;
+  top: 1.4rem;
+  width: 8rem;
+  height: 0.7rem;
+  border-top: 2px dashed rgba(47, 123, 95, 0.38);
+  transform: rotate(4deg);
+}
+
+.field-sketchbook__ending {
+  margin-bottom: 0;
+}
+
+.field-sketchbook__ending blockquote {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-family: "Merriweather", serif;
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+@media only screen and (max-width: 992px) {
+  .sketch-spread,
+  .sketch-spread--spring {
+    grid-template-columns: 1fr;
+  }
+
+  .field-sketchbook__cover {
+    padding-right: 2rem;
+  }
+
+  .sketch-label--cover,
+  .sketch-mark--route {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 580px) {
+  .field-sketchbook {
+    padding: 0;
+  }
+
+  .field-sketchbook__cover,
+  .sketch-spread,
+  .field-sketchbook__ending {
+    padding: 1.25rem;
+  }
+
+  .field-sketchbook__cover h1 {
+    font-size: 1.9rem;
+  }
+
+  .sketch-spread__media .photo-small {
+    position: static;
+    width: 70%;
+    margin-top: 0.8rem;
+  }
 }
 
 @media only screen and (max-width: 580px) {
@@ -2051,4 +2413,3 @@ html {
     gap: 0.5rem;
   }
 }
-
