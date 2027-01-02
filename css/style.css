@@ -2416,6 +2416,8 @@ html {
 
 /* Clean, understated muted gradient replacing harsh default blue */
 .profile-intro h1:not(.title--h1) {
+  font-size: 2.25em;
+  font-weight: 500;
   background: linear-gradient(95deg, #1f2937 0%, #3d6b7d 52%, #685d96 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -2588,10 +2590,10 @@ html {
   gap: 6px;
   margin-top: 0;
   padding: 7px 15px;
-  background: transparent !important;
-  color: #27272a !important;
-  -webkit-text-fill-color: currentColor !important;
-  border: 1px solid #d4d8e2;
+  background: #18181b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #18181b;
   border-radius: 7px;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "Archivo", sans-serif;
   font-size: 0.8rem;
@@ -2610,10 +2612,10 @@ html {
 }
 
 .cv-download:hover {
-  background: #18181b !important;
-  border-color: #18181b;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  background: transparent !important;
+  border-color: #d4d8e2;
+  color: #27272a !important;
+  -webkit-text-fill-color: #27272a !important;
   text-decoration: none !important;
   box-shadow: none !important;
   transform: none;
