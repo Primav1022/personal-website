@@ -757,9 +757,127 @@ const CONFIG = {
     requestAnimationFrame(frame);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHolographicTerrain);
-  } else {
+  // ===========================================================================
+  // Pure-White Flowing Colorful Silk Preloader & Cross-Page Transition
+  // ===========================================================================
+  function initSilkPageTransition() {
+    // Highlight active header nav link cleanly
+    const pathName = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    document.querySelectorAll('.main-nav a').forEach((a) => {
+      const href = (a.getAttribute('href') || '').split('/').pop().toLowerCase();
+      if (href === pathName || (pathName === '' && href === 'index.html') || (pathName === 'blog-field-notes.html' && href === 'blog.html')) {
+        a.classList.add('is-active');
+      }
+    });
+
+    // Inject pure-white flowing colorful veil with 3 pulsing spring leaves
+    let veil = document.getElementById('silk-transition');
+    if (!veil) {
+      veil = document.createElement('div');
+      veil.id = 'silk-transition';
+      veil.className = 'silk-transition';
+      veil.setAttribute('aria-hidden', 'true');
+      veil.innerHTML = `
+        <div class="silk-transition__bar"></div>
+        <div class="silk-transition__aurora">
+          <div class="silk-transition__orb silk-transition__orb--1"></div>
+          <div class="silk-transition__orb silk-transition__orb--2"></div>
+          <div class="silk-transition__orb silk-transition__orb--3"></div>
+        </div>
+        <div class="silk-transition__leaves">
+          <span class="silk-transition__leaf silk-transition__leaf--1">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="primav-leaf-1" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4ea898"/>
+                  <stop offset="100%" stop-color="#7fd4b6"/>
+                </linearGradient>
+              </defs>
+              <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-1)" fill-opacity="0.88"/>
+              <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+            </svg>
+          </span>
+          <span class="silk-transition__leaf silk-transition__leaf--2">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="primav-leaf-2" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5b9ec9"/>
+                  <stop offset="100%" stop-color="#7cc9c2"/>
+                </linearGradient>
+              </defs>
+              <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-2)" fill-opacity="0.88"/>
+              <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+            </svg>
+          </span>
+          <span class="silk-transition__leaf silk-transition__leaf--3">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="primav-leaf-3" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7c75c7"/>
+                  <stop offset="100%" stop-color="#c388bc"/>
+                </linearGradient>
+              </defs>
+              <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-3)" fill-opacity="0.88"/>
+              <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+            </svg>
+          </span>
+        </div>
+      `;
+      document.body.appendChild(veil);
+    }
+
+    function hideVeil() {
+      veil.classList.remove('is-leaving');
+      veil.classList.add('is-hidden');
+    }
+
+    function showVeilAndNavigate(url) {
+      veil.classList.remove('is-hidden');
+      veil.classList.add('is-leaving');
+      setTimeout(() => {
+        window.location.href = url;
+      }, 310);
+    }
+
+    // Smoothly lift the white veil shortly after mount
+    setTimeout(hideVeil, 420);
+
+    // Handle bfcache back/forward navigation cleanly
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) hideVeil();
+    });
+
+    // Intercept same-origin internal page links for seamless flowing transition
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      if (link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+      const rawHref = link.getAttribute('href') || '';
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) return;
+
+      let targetUrl;
+      try {
+        targetUrl = new URL(link.href, window.location.href);
+      } catch (_) {
+        return;
+      }
+      if (targetUrl.origin !== window.location.origin) return;
+      if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) return;
+
+      e.preventDefault();
+      showVeilAndNavigate(targetUrl.href);
+    });
+  }
+
+  function boot() {
+    initSilkPageTransition();
     initHolographicTerrain();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();
