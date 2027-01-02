@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> AI for ShaanXi Papercutting - Project Details</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=20270102-clean10">
     <link rel="stylesheet" href="../css/grid.css">
     <link rel="stylesheet" href="../css/bootstrap.min.css">
     <!-- 按顺序加载所需库 -->
@@ -27,9 +27,46 @@
       gtag('js', new Date());
       gtag('config', 'G-1W3ERG64BN');
     </script>
+    <style id="silk-critical">
+      html,body{background:#fdfeff}
+      #silk-transition{position:fixed;inset:0;z-index:9999;background:#fdfeff;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:1;transition:opacity .48s cubic-bezier(.22,1,.36,1),visibility .48s linear}
+      #silk-transition.is-hidden{opacity:0;visibility:hidden}
+      #silk-transition.is-leaving{opacity:1;visibility:visible;pointer-events:all;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
+    </style>
 </head>
 
 <body>
+    <div id="silk-transition" class="silk-transition" aria-hidden="true">
+        <div class="silk-transition__bar"></div>
+        <div class="silk-transition__aurora">
+            <div class="silk-transition__orb silk-transition__orb--1"></div>
+            <div class="silk-transition__orb silk-transition__orb--2"></div>
+            <div class="silk-transition__orb silk-transition__orb--3"></div>
+        </div>
+        <div class="silk-transition__leaves">
+            <span class="silk-transition__leaf silk-transition__leaf--1">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="primav-leaf-1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4ea898"/><stop offset="100%" stop-color="#7fd4b6"/></linearGradient></defs>
+                    <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-1)" fill-opacity="0.88"/>
+                    <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+                </svg>
+            </span>
+            <span class="silk-transition__leaf silk-transition__leaf--2">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="primav-leaf-2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#5b9ec9"/><stop offset="100%" stop-color="#7cc9c2"/></linearGradient></defs>
+                    <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-2)" fill-opacity="0.88"/>
+                    <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+                </svg>
+            </span>
+            <span class="silk-transition__leaf silk-transition__leaf--3">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="primav-leaf-3" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c75c7"/><stop offset="100%" stop-color="#c388bc"/></linearGradient></defs>
+                    <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-3)" fill-opacity="0.88"/>
+                    <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+                </svg>
+            </span>
+        </div>
+    </div>
     <!-- 添加预加载器 -->
     <div class="preloader">
         <div class="preloader__wrap">
@@ -52,13 +89,13 @@
             <ul>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../cv.html">CV</a></li>
-                <li><a href="../projects.html">Projects</a></li>
+                <li><a href="../projects.html">Portfolio</a></li>
                 <li><a href="../publications.html">Publications</a></li>
                 <!-- <li><a href="../blog.html">Blog</a></li> -->
             </ul>
         </nav>
 
-        <p style="text-align: center; margin: 0.5rem 0 0; font-size: 0.8125rem;"><a href="../publications.html">← All publications</a> · <a href="../projects.html">Projects</a></p>
+        <p style="text-align: center; margin: 0.5rem 0 0; font-size: 0.8125rem;"><a href="../publications.html">← All publications</a> · <a href="../projects.html">Portfolio</a></p>
 
         <main class="content-project">
             <div class="project-details" style="position: relative; z-index: 11;">
@@ -76,14 +113,14 @@
                         <p>Year：2026.1.</p>
                     </div>
                 </div>
-                <footer class="footer">© 2027 by Primav</footer>
         </main>
+        <footer class="footer">© 2027 by Primav</footer>
     </div>
 
     <!-- 脚本 -->
-    <script src="../js/1.js"></script>
+    <script src="../js/1.js?v=20270102-clean8"></script>
     <script src="../js/animation.js"></script>
-    <script src="../js/main.js"></script>
+    <script src="../js/main.js?v=20270102-clean8"></script>
     <script src="../js/jquery-3.4.1.min.js"></script>
     <script src="../js/plugins.js"></script>
     <script src="../js/chart.js"></script>

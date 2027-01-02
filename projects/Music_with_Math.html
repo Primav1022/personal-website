@@ -1,22 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 
 <head>
-    <script src="../js/protect.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music with Math - Project Details</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <title>Music with Math — Interactive Audio Visualization</title>
+    <link rel="stylesheet" href="../css/style.css?v=20270102-clean10">
     <link rel="stylesheet" href="../css/grid.css">
     <link rel="stylesheet" href="../css/bootstrap.min.css">
-    <!-- 必要的库 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/addons/p5.sound.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../css/icomoon.css">
-    
-    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1W3ERG64BN"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -24,524 +19,637 @@
       gtag('js', new Date());
       gtag('config', 'G-1W3ERG64BN');
     </script>
-    
     <style>
-        .dark-theme {
-            background-color: #1a1a1a;
-            color: #ffffff;
+        html, body.dark-theme {
+            background-color: #0e1014;
+            color: #f1f5f9;
+            margin: 0;
         }
-        
-        .dark-theme .project-details {
-            color: #ffffff;
+        body.dark-theme .main-nav {
+            background: rgba(14, 16, 20, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
-        
-        .dark-theme h1, 
-        .dark-theme h2, 
-        .dark-theme h3, 
-        .dark-theme h4, 
-        .dark-theme h5, 
-        .dark-theme h6 {
-            color: #ffffff;
+        body.dark-theme .main-nav a {
+            color: #94a3b8 !important;
         }
-        
-        .dark-theme p {
-            color: rgba(255, 255, 255, 0.9);
+        body.dark-theme .main-nav a:hover,
+        body.dark-theme .main-nav a.is-active {
+            color: #ffffff !important;
         }
-        
-        .dark-theme .main-nav a {
-            color: #ffffff;
+        body.dark-theme .footer {
+            color: #64748b !important;
         }
-        
-        .dark-theme .main-nav a:hover {
-            color: rgba(255, 255, 255, 0.8);
-        }
-        
-        .dark-theme .footer {
-            color: rgba(255, 255, 255, 0.7);
-        }
-        
-        .dark-theme ul li {
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        /* 画布作为背景 */
-        canvas {
-            position: fixed !important;
-            top: 0;
-            left: 0;
-            z-index: -1;  /* 改为负值，确保在最底层 */
+        .mwm-card {
+            max-width: 1020px;
             width: 100%;
-            height: 100%;
+            margin: 20px auto 0 !important;
+            background: rgba(20, 23, 30, 0.88) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px !important;
+            padding: 28px 32px !important;
+            box-shadow: none !important;
+            color: #e2e8f0;
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "PingFang SC", "Archivo", sans-serif;
         }
-
-        /* 内容容器样式 */
-        .content-wrapper {
+        .mwm-back {
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: #94a3b8;
+            text-decoration: none;
+        }
+        .mwm-back:hover { color: #ffffff; text-decoration: none; }
+        .mwm-card h1 {
+            font-size: clamp(1.65rem, 3vw, 2.2rem);
+            font-weight: 500;
+            color: #ffffff;
+            margin: 0 0 0.65rem;
+        }
+        .mwm-lead {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.65;
+            margin: 0 0 1.25rem;
+        }
+        .mwm-lead code {
+            background: rgba(255, 255, 255, 0.12);
+            color: #f1f5f9;
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: 0.85em;
+        }
+        .mwm-stage {
             position: relative;
-            z-index: 2;
-            min-height: 100vh;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: 360px;
+            max-height: 580px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #06070a;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 0.85rem;
+            cursor: pointer;
         }
-
-        .container {
-            position: relative;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(5px);
+        .mwm-stage.is-dragover {
+            border-color: #7dd3fc;
+            box-shadow: 0 0 0 2px rgba(125, 211, 252, 0.35);
         }
-
-        /* 控制按钮样式 */
-        .control-buttons {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 10;
+        .mwm-stage canvas {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .mwm-overlay {
+            position: absolute;
+            inset: 0;
             display: flex;
-            gap: 10px;
             flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            background: rgba(6, 7, 10, 0.56);
+            backdrop-filter: blur(4px);
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+            z-index: 3;
         }
-        .control-button {
-            padding: 10px 20px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 2px solid white;
-            color: white;
+        .mwm-overlay.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .mwm-start-btn {
+            padding: 11px 26px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
             cursor: pointer;
-            border-radius: 5px;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            display: none;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
-        .control-button:hover {
-            background: rgba(255, 255, 255, 0.3);
+        .mwm-start-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.24);
+            transform: translateY(-1px);
         }
-        .start-button {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 100;
-            padding: 15px 30px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 2px solid white;
-            color: white;
+        .mwm-start-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+        .mwm-overlay-note {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+        .mwm-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .mwm-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+        }
+        .mwm-btn {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            font-size: 0.82rem;
             cursor: pointer;
-            border-radius: 5px;
-            font-size: 18px;
-            transition: all 0.3s ease;
-            display: none;
+            transition: background 0.2s ease, border-color 0.2s ease;
         }
-        .start-button:hover {
-            background: rgba(255, 255, 255, 0.3);
+        .mwm-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.35);
         }
-        #fileInput {
-            display: none;
+        .mwm-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
-        .upload-info {
-            color: white;
-            font-size: 14px;
-            margin-top: 5px;
-            text-align: center;
+        .mwm-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
         }
-
-        .project-details {
-            background: rgba(26, 26, 26, 0.5);
-            padding: 20px;
-            border-radius: 10px;
-            backdrop-filter: blur(3px);
+        .mwm-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #475569;
+            transition: background 0.12s ease, transform 0.12s ease;
+        }
+        .mwm-dot.is-beat {
+            background: #7dd3fc;
+            transform: scale(1.45);
+        }
+        .mwm-features {
+            margin: 0.75rem 0 1.25rem;
+            padding-left: 1.25rem;
+            color: #cbd5e1;
+            font-size: 0.94rem;
+            line-height: 1.7;
+        }
+        .mwm-meta {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin: 0;
+        }
+        .mwm-meta a {
+            color: #7dd3fc;
+            text-decoration: none;
+        }
+        .mwm-meta a:hover { text-decoration: underline; }
+        #fileInput { display: none; }
+        @media (max-width: 640px) {
+            .mwm-card { padding: 20px !important; }
+            .mwm-stage { min-height: 260px; }
         }
     </style>
 </head>
 
 <body class="dark-theme">
-    <!-- 预加载器 -->
-    <div class="preloader" style="z-index: 1000;">
-        <div class="preloader__wrap">
-            <div class="circle-pulse">
-                <div class="circle-pulse__1"></div>
-                <div class="circle-pulse__2"></div>
-            </div>
-            <div class="preloader__progress"><span></span></div>
-        </div>
-    </div>
-
-    <!-- 开始按钮 -->
-    <button id="startButton" class="start-button" style="z-index: 10;">点击开始音乐可视化</button>
-    
-    <!-- 控制按钮 -->
-    <div class="control-buttons">
-        <button id="pauseButton" class="control-button">暂停</button>
-        <button id="uploadButton" class="control-button">上传新音乐</button>
-        <input type="file" id="fileInput" accept="audio/*">
-        <div id="uploadInfo" class="upload-info"></div>
-    </div>
-
-    <!-- 主要内容 -->
-    <div class="content-wrapper">
-        <div class="container">
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="../cv.html">CV</a></li>
-                    <li><a href="../projects.html">Projects</a></li>
+    <div class="container" style="position: relative; z-index: 2;">
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../cv.html">CV</a></li>
+                <li><a href="../projects.html" class="is-active">Portfolio</a></li>
                 <li><a href="../publications.html">Publications</a></li>
-                    <!-- <li><a href="../blog.html">Blog</a></li> -->
-                </ul>
-            </nav>
+                <li><a href="../blog.html">Blog</a></li>
+            </ul>
+        </nav>
 
-            <main class="content-project-single">
-                <div class="project-details">
-                    <div class="project-header">
-                        <h1><strong><em>Music with Math</em></strong>: Interactive Audio Visualization</h1>
-                        <p>An interactive audio visualization project that combines mathematical patterns with music. The visualization creates dynamic circular patterns that respond to audio frequency and amplitude, creating an immersive visual experience that bridges the gap between mathematical beauty and musical expression.</p>
-                        
-                        <div id="canvas-container" style="width: 100%; height: 500px; margin: 20px 0; position: relative;">
-                            <!-- p5.js canvas will be inserted here -->
-                        </div>
+        <main class="content-project">
+            <div class="mwm-card">
+                <a class="mwm-back" href="../projects.html">← All projects</a>
+                <h1><strong><em>Music with Math</em></strong>: Interactive Audio Visualization</h1>
+                <p class="mwm-lead">An interactive audio visualization combining parametric geometry with real-time music analysis. Click the stage to play or pause, press <code>Space</code> to toggle playback, or drag &amp; drop any audio file onto the canvas.</p>
 
-                        <p>This project explores the relationship between sound and visual patterns through mathematical transformations. The visualization uses:</p>
-                        <ul style="margin-left: 20px; margin-bottom: 20px;">
-                            <li>Fast Fourier Transform (FFT) for audio analysis</li>
-                            <li>Parametric equations for circle generation</li>
-                            <li>Dynamic color mapping based on audio frequencies</li>
-                            <li>Interactive elements responding to sound input</li>
-                        </ul>
-                        <p>Year：2022 in Politecnico di Milano. 
-                           Class：Shapes and algorithms. 
-                           Supervisor by <a href="https://scholar.google.it/citations?user=V8PMnG4AAAAJ&hl=it">Anna Scotti</a>
-                        </p>
+                <div id="canvas-container" class="mwm-stage" aria-label="Interactive audio visualization canvas">
+                    <div id="startOverlay" class="mwm-overlay">
+                        <button id="startButton" class="mwm-start-btn" type="button" disabled>Loading audio…</button>
+                        <span id="overlayNote" class="mwm-overlay-note">Default track: Mystery of Love (French Horn cover)</span>
                     </div>
                 </div>
-                <footer class="footer">© 2027 by Primav</footer>
-            </main>
-        </div>
+
+                <div class="mwm-controls">
+                    <div class="mwm-btn-group">
+                        <button id="pauseButton" class="mwm-btn" type="button" disabled>Play</button>
+                        <button id="uploadButton" class="mwm-btn" type="button">Upload Audio</button>
+                        <button id="resetTrackButton" class="mwm-btn" type="button" style="display:none;">Default Track</button>
+                        <input type="file" id="fileInput" accept="audio/*">
+                    </div>
+                    <div class="mwm-status">
+                        <span id="beatDot" class="mwm-dot"></span>
+                        <span id="uploadInfo">Ready when loaded</span>
+                    </div>
+                </div>
+
+                <p style="color:#cbd5e1;font-size:0.94rem;margin-bottom:0.35rem;">This project explores the relationship between sound and visual form through mathematical transformations:</p>
+                <ul class="mwm-features">
+                    <li>Real-time Fast Fourier Transform (FFT) energy and spectral-flux melody tracking</li>
+                    <li>Parametric polar curves with audio-reactive vertex count and breathing scale</li>
+                    <li>Dynamic frequency-driven cosine color palettes and persistent trail blending</li>
+                    <li>Support for custom local audio uploads (button or drag-and-drop)</li>
+                </ul>
+                <p class="mwm-meta">
+                    Year: 2022 · Politecnico di Milano · Class: Shapes and Algorithms · Supervised by
+                    <a href="https://scholar.google.it/citations?user=V8PMnG4AAAAJ&amp;hl=it" target="_blank" rel="noopener">Anna Scotti</a>
+                </p>
+            </div>
+        </main>
+        <footer class="footer">© 2027 by Primav</footer>
     </div>
 
     <script>
-        // P5.js sketch
-        let song;
-        let fft;
-        const MAX_CIRCLE_CNT = 2500, MIN_CIRCLE_CNT = 100;
-        const MAX_VERTEX_CNT = 24, MIN_VERTEX_CNT = 3;
+        const DEFAULT_TRACK = encodeURI('../assets/audio/Julian Zheng - Mystery of love (圆号完整版）（翻自 苏菲洋斯蒂文斯）.mp3');
+        const DEFAULT_LABEL = 'Mystery of Love (French Horn cover)';
+
+        // Tuned limits for crisp 60fps rendering across laptops & mobile
+        const MAX_CIRCLE_CNT = 620;
+        const MIN_CIRCLE_CNT = 90;
+        const MAX_VERTEX_CNT = 20;
+        const MIN_VERTEX_CNT = 3;
+        const MELODY_HISTORY_LENGTH = 14;
+        const MELODY_RANGE = [300, 4000];
+        const BEAT_THRESHOLD = 0.14;
+        const BEAT_DECAY_RATE = 0.965;
+        const BEAT_HOLD_MS = 220;
+
+        let song = null;
+        let fft = null;
+        let currentObjectUrl = null;
+        let trackLabel = DEFAULT_LABEL;
+        let loadToken = 0;
+
         let circleCnt = MIN_CIRCLE_CNT;
         let vertexCnt = MIN_VERTEX_CNT;
+        let isLoaded = false;
         let isPlaying = false;
         let audioStarted = false;
-        let bass, mid, high;
-        let isPaused = false;
-        let lastFrameTime = 0;
+        let bass = 0, mid = 0, high = 0;
         let animationTime = 0;
-        
-        // 添加节奏检测相关变量
-        let beatThreshold = 0.11;
-        let beatDecayRate = 0.98;
-        let beatHoldFrames = 30;
-        let beatCutoff = 0;
-        let beatTime = 0;
-        let lastBeatTime = 0;
+        let idleTime = 0;
+
+        let beatCutoff = 0.2;
+        let lastBeatMs = -9999;
         let beatLevel = 0;
         let levelHistory = [];
-        let beatDetected = false;
+        let beatActive = false;
 
-        // 添加旋律速度检测变量
-        let lastSpectrum = [];
-        let melodyChangeRate = 0;
+        let lastSpectrum = null;
         let melodyHistory = [];
-        const MELODY_HISTORY_LENGTH = 15;
-        const MELODY_RANGE = [300, 4000];
-        const MELODY_AMPLIFICATION = 8;
 
-        // 在页面加载完成后关闭预加载器
-        $(window).on('load', function() {
-            setTimeout(function() {
-                $('.preloader').fadeOut(400);
-                $('#startButton').fadeIn(400);
-            }, 400);
-        });
+        const stageEl = document.getElementById('canvas-container');
+        const startOverlay = document.getElementById('startOverlay');
+        const startButton = document.getElementById('startButton');
+        const overlayNote = document.getElementById('overlayNote');
+        const pauseButton = document.getElementById('pauseButton');
+        const uploadButton = document.getElementById('uploadButton');
+        const resetTrackButton = document.getElementById('resetTrackButton');
+        const fileInput = document.getElementById('fileInput');
+        const uploadInfo = document.getElementById('uploadInfo');
+        const beatDot = document.getElementById('beatDot');
 
-        function preload() {
-            soundFormats('mp3', 'ogg');
-            loadAudioFile('../assets/audio/Julian Zheng - Mystery of love (圆号完整版）（翻自 苏菲洋斯蒂文斯）.mp3');
+        function setStatus(text) {
+            uploadInfo.textContent = text;
         }
 
-        function loadAudioFile(url) {
+        function disposeCurrentSong() {
             if (song) {
-                song.stop();
-                song.disconnect();
+                try {
+                    song.onended(() => {});
+                    song.stop();
+                    song.disconnect();
+                } catch (_) {}
+                song = null;
             }
-            
-            song = loadSound(url, 
+        }
+
+        function loadAudioFile(url, label, autoplay, isCustom) {
+            const token = ++loadToken;
+            isLoaded = false;
+            isPlaying = false;
+            pauseButton.disabled = true;
+            pauseButton.textContent = 'Play';
+            startButton.disabled = true;
+            startButton.textContent = 'Loading audio…';
+            overlayNote.textContent = isCustom ? ('Loading: ' + label) : ('Default track: ' + label);
+            setStatus('Loading: ' + label);
+
+            // Reset analysis buffers cleanly for the new track
+            lastSpectrum = null;
+            melodyHistory = [];
+            levelHistory = [];
+            beatCutoff = 0.2;
+            beatActive = false;
+
+            disposeCurrentSong();
+
+            const nextSong = loadSound(
+                url,
                 () => {
-                    console.log('音频加载成功');
-                    // 音频加载成功后初始化FFT
-                    fft = new p5.FFT(0.8, 1024);
-                    song.amp(0.5); // 设置音量为50%
-                    
-                    // 显示控制按钮
-                    if (audioStarted) {
-                        $('.control-button').fadeIn(400);
+                    if (token !== loadToken) return; // stale load canceled
+                    song = nextSong;
+                    if (!fft) {
+                        fft = new p5.FFT(0.8, 512);
                     }
-                }, 
+                    fft.setInput(song);
+                    song.amp(0.55);
+                    song.onended(() => {
+                        if (token !== loadToken) return;
+                        // Keep looping smoothly for interactive visualization
+                        if (isPlaying) {
+                            song.play();
+                        }
+                    });
+
+                    trackLabel = label;
+                    isLoaded = true;
+                    pauseButton.disabled = false;
+                    startButton.disabled = false;
+                    startButton.textContent = 'Start Visualization';
+                    overlayNote.textContent = 'Click anywhere or press Space to toggle · Drop any audio file to switch';
+                    resetTrackButton.style.display = isCustom ? 'inline-block' : 'none';
+                    setStatus('Ready: ' + label);
+
+                    if (autoplay) {
+                        startPlayback();
+                    }
+                },
                 (err) => {
-                    console.error('音频加载失败:', err);
-                    alert('音频加载失败，请刷新页面重试');
+                    if (token !== loadToken) return;
+                    console.error('Audio load error:', err);
+                    startButton.disabled = true;
+                    startButton.textContent = 'Failed to load';
+                    overlayNote.textContent = 'Try uploading a local MP3/WAV/OGG file below.';
+                    setStatus('Audio load failed — please try uploading a file');
                 }
             );
         }
 
-        function setup() {
-            let canvas = createCanvas(windowWidth, windowHeight);
-            canvas.style('z-index', '-1'); // 确保在 JavaScript 中也设置 z-index
-            canvas.parent('canvas-container');
-            
-            // 开始按钮事件监听
-            document.getElementById('startButton').addEventListener('click', startAudio);
-            
-            // 暂停按钮事件监听
-            document.getElementById('pauseButton').addEventListener('click', togglePause);
-            
-            // 上传按钮事件监听
-            document.getElementById('uploadButton').addEventListener('click', () => {
-                document.getElementById('fileInput').click();
-            });
-            
-            // 文件选择事件监听
-            document.getElementById('fileInput').addEventListener('change', handleFileSelect);
-            
-            // 初始化音频分析参数
-            bass = mid = high = 0;
-        }
-
-        function handleFileSelect(event) {
-            const file = event.target.files[0];
-            if (file) {
-                if (file.type.startsWith('audio/')) {
-                    const url = URL.createObjectURL(file);
-                    $('#uploadInfo').text('正在加载新音乐...');
-                    loadAudioFile(url);
-                    if (isPlaying && !isPaused) {
-                        song.play();
-                    }
-                    $('#uploadInfo').text('音乐已更换: ' + file.name);
-                } else {
-                    alert('请选择音频文件');
-                }
-            }
-        }
-
-        function togglePause() {
-            if (!isPaused) {
-                // 暂停音乐和动画
-                song.pause();
-                isPaused = true;
-                document.getElementById('pauseButton').textContent = '继续';
-                // 记录当前帧时间
-                lastFrameTime = frameCount / 20;
-            } else {
-                // 继续播放音乐和动画
-                song.play();
-                isPaused = false;
-                document.getElementById('pauseButton').textContent = '暂停';
-                // 恢复动画时间
-                frameCount = lastFrameTime * 20;
-            }
-        }
-
-        function startAudio() {
-            if (!audioStarted) {
-                userStartAudio().then(() => {
+        function startPlayback() {
+            if (!isLoaded || !song) return;
+            userStartAudio().then(() => {
+                if (!song.isPlaying()) {
                     song.play();
-                    isPlaying = true;
-                    audioStarted = true;
-                    document.getElementById('startButton').style.display = 'none';
-                    $('.control-button').fadeIn(400);
-                }).catch(err => {
-                    console.error('音频启动失败:', err);
-                    alert('音频启动失败，请检查浏览器设置并刷新页面重试');
-                });
+                }
+                audioStarted = true;
+                isPlaying = true;
+                startOverlay.classList.add('is-hidden');
+                pauseButton.textContent = 'Pause';
+                setStatus('Playing: ' + trackLabel);
+            }).catch((err) => {
+                console.error('Audio start error:', err);
+                setStatus('Playback blocked — click Start to retry');
+            });
+        }
+
+        function togglePlayback() {
+            if (!isLoaded || !song) return;
+            if (!isPlaying) {
+                startPlayback();
+            } else {
+                song.pause();
+                isPlaying = false;
+                pauseButton.textContent = 'Resume';
+                setStatus('Paused: ' + trackLabel);
             }
+        }
+
+        function handleAudioFile(file) {
+            if (!file) return;
+            if (!file.type.startsWith('audio/')) {
+                setStatus('Please choose an audio file (MP3, WAV, OGG, M4A)');
+                return;
+            }
+            if (currentObjectUrl) {
+                URL.revokeObjectURL(currentObjectUrl);
+            }
+            currentObjectUrl = URL.createObjectURL(file);
+            loadAudioFile(currentObjectUrl, file.name, audioStarted, true);
+        }
+
+        function getStageSize() {
+            return {
+                w: Math.max(300, Math.floor(stageEl.clientWidth)),
+                h: Math.max(240, Math.floor(stageEl.clientHeight))
+            };
+        }
+
+        function setup() {
+            pixelDensity(Math.min(window.devicePixelRatio || 1, 2));
+            const { w, h } = getStageSize();
+            const canvas = createCanvas(w, h);
+            canvas.parent('canvas-container');
+            background(6, 7, 10);
+
+            startButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                startPlayback();
+            });
+            pauseButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                togglePlayback();
+            });
+            uploadButton.addEventListener('click', () => fileInput.click());
+            resetTrackButton.addEventListener('click', () => {
+                if (currentObjectUrl) {
+                    URL.revokeObjectURL(currentObjectUrl);
+                    currentObjectUrl = null;
+                }
+                loadAudioFile(DEFAULT_TRACK, DEFAULT_LABEL, isPlaying, false);
+            });
+            fileInput.addEventListener('change', (e) => {
+                handleAudioFile(e.target.files[0]);
+                fileInput.value = '';
+            });
+
+            // Click directly on the stage to play/pause
+            stageEl.addEventListener('click', (e) => {
+                if (e.target.closest('#startButton')) return;
+                if (isLoaded) togglePlayback();
+            });
+
+            // Drag & drop custom audio support
+            ['dragenter', 'dragover'].forEach((evt) => {
+                stageEl.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    stageEl.classList.add('is-dragover');
+                });
+            });
+            ['dragleave', 'drop'].forEach((evt) => {
+                stageEl.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    stageEl.classList.remove('is-dragover');
+                });
+            });
+            stageEl.addEventListener('drop', (e) => {
+                const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                handleAudioFile(file);
+            });
+
+            // Spacebar toggles play/pause (without scrolling)
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' && !e.target.matches('input, textarea, button, a')) {
+                    e.preventDefault();
+                    if (isLoaded) togglePlayback();
+                }
+            });
+
+            loadAudioFile(DEFAULT_TRACK, DEFAULT_LABEL, false, false);
+        }
+
+        function windowResized() {
+            const { w, h } = getStageSize();
+            resizeCanvas(w, h);
+            background(6, 7, 10);
+        }
+
+        function updateAnalysis() {
+            if (!fft || !song || !song.isPlaying()) return;
+            const spectrum = fft.analyze();
+            const len = spectrum.length;
+            if (!len) return;
+
+            bass = fft.getEnergy('bass') / 255;
+            mid = fft.getEnergy('mid') / 255;
+            high = fft.getEnergy('treble') / 255;
+
+            // Spectral-flux melody change rate (fixed: computes bin frequency without broken fft.getFreq())
+            const nyquist = sampleRate() / 2;
+            if (lastSpectrum && lastSpectrum.length === len) {
+                let totalChange = 0;
+                let count = 0;
+                for (let i = 0; i < len; i++) {
+                    const freq = (i * nyquist) / len;
+                    if (freq >= MELODY_RANGE[0] && freq <= MELODY_RANGE[1]) {
+                        const weight = map(freq, MELODY_RANGE[0], MELODY_RANGE[1], 1, 1.5);
+                        totalChange += Math.abs(spectrum[i] - lastSpectrum[i]) * weight;
+                        count++;
+                    }
+                }
+                const rate = count > 0 ? totalChange / count / 255 : 0;
+                melodyHistory.push(rate);
+                if (melodyHistory.length > MELODY_HISTORY_LENGTH) melodyHistory.shift();
+            }
+            lastSpectrum = spectrum.slice();
+
+            let avgMelodyChange = 0;
+            let totalWeight = 0;
+            for (let i = 0; i < melodyHistory.length; i++) {
+                const w = (i + 1) / melodyHistory.length;
+                avgMelodyChange += melodyHistory[i] * w;
+                totalWeight += w;
+            }
+            if (totalWeight > 0) avgMelodyChange /= totalWeight;
+
+            // Adaptive beat detection (20-200 Hz)
+            const level = fft.getEnergy(20, 200) / 255;
+            beatLevel = level;
+            levelHistory.push(level);
+            if (levelHistory.length > 60) levelHistory.shift();
+
+            let sum = 0;
+            for (let i = 0; i < levelHistory.length; i++) sum += levelHistory[i];
+            const avg = sum / levelHistory.length;
+
+            beatCutoff *= BEAT_DECAY_RATE;
+            beatCutoff = Math.max(avg * 1.38, BEAT_THRESHOLD, beatCutoff);
+
+            const now = millis();
+            if (level > beatCutoff) {
+                beatActive = true;
+                lastBeatMs = now;
+                circleCnt = Math.round(lerp(circleCnt, MAX_CIRCLE_CNT, 0.55));
+                beatDot.classList.add('is-beat');
+            } else if (now - lastBeatMs > BEAT_HOLD_MS) {
+                beatActive = false;
+                beatDot.classList.remove('is-beat');
+            }
+
+            if (!beatActive) {
+                const energy = beatLevel * 0.45 + mid * 0.3 + high * 0.25;
+                const melodyInfluence = avgMelodyChange * 4.2;
+                const targetCircles = map(energy + melodyInfluence * 0.25, 0, 1.1, MIN_CIRCLE_CNT, MAX_CIRCLE_CNT);
+                const targetVertices = map(melodyInfluence, 0, 1.0, MAX_VERTEX_CNT, MIN_VERTEX_CNT);
+                circleCnt = Math.round(lerp(circleCnt, targetCircles, 0.14));
+                vertexCnt = Math.round(lerp(vertexCnt, targetVertices, 0.14));
+            }
+
+            circleCnt = constrain(circleCnt, MIN_CIRCLE_CNT, MAX_CIRCLE_CNT);
+            vertexCnt = constrain(vertexCnt, MIN_VERTEX_CNT, MAX_VERTEX_CNT);
         }
 
         function draw() {
-            background(0, 20);
+            // Smooth dark trail fade
+            background(6, 7, 10, 28);
             translate(width / 2, height / 2);
 
-            if (isPlaying && song.isPlaying()) {
-                updateCntByMusic();
+            const dt = Math.min(deltaTime || 16.67, 50) / 1000;
+            let activeTime;
+
+            if (isPlaying && song && song.isPlaying()) {
+                animationTime += dt * 2.8;
+                activeTime = animationTime;
+                updateAnalysis();
+            } else {
+                // Gentle living idle breathing before start / while paused
+                idleTime += dt * 0.45;
+                activeTime = animationTime + idleTime;
+                bass = lerp(bass, 0.08, 0.05);
+                mid = lerp(mid, 0.06, 0.05);
+                high = lerp(high, 0.05, 0.05);
+                circleCnt = Math.round(lerp(circleCnt, 120, 0.04));
+                vertexCnt = Math.round(lerp(vertexCnt, 7, 0.04));
+                beatDot.classList.remove('is-beat');
             }
 
-            // 更新动画时间
-            if (!isPaused) {
-                animationTime = frameCount / 20;
-            }
+            const baseUnit = Math.min(width, height) * 0.36;
+            const beatBoost = beatActive ? (1.07 + beatLevel * 0.12) : 1.0;
+            const scale = (baseUnit + bass * baseUnit * 0.32) * beatBoost;
+            const alpha = map(circleCnt, MIN_CIRCLE_CNT, MAX_CIRCLE_CNT, 155, 36);
 
-            // 添加节奏影响的缩放效果
-            let beatScale = 1;
-            if (beatDetected || frameCount - beatTime < beatHoldFrames) {
-                beatScale = 1.1 + beatLevel * 0.2;
-            }
+            strokeWeight(1.05);
+            noFill();
 
+            // Zero heap allocations in draw loop (removed per-frame createVector())
             for (let ci = 0; ci < circleCnt; ci++) {
-                let thetaC = map(ci, 0, circleCnt, 0, TWO_PI);
-                let scale = (300 + (bass * 100)) * beatScale; // 使用节奏影响整体大小
+                const thetaC = (ci / circleCnt) * TWO_PI;
+                const radMod = 0.6 + 0.2 * cos(thetaC * 6.0 + cos(thetaC * 8.0 + activeTime));
+                const cx = cos(thetaC) * radMod * scale;
+                const cy = sin(thetaC) * radMod * scale;
+                const circleSize = scale * (0.2 + 0.11 * cos(thetaC * 9.0 - activeTime * 2.0));
 
-                let circleCenter = getCenterByTheta(thetaC, animationTime, scale);
-                let circleSize = getSizeByTheta(thetaC, animationTime, scale);
-                let c = getColorByTheta(thetaC, animationTime);
+                const th = 8.0 * thetaC + activeTime * 1.8;
+                const r = (0.58 + 0.42 * cos(th + bass * PI)) * 255;
+                const g = (0.58 + 0.42 * cos(th - PI / 3 + mid * PI)) * 255;
+                const b = (0.58 + 0.42 * cos(th - (PI * 2.0) / 3.0 + high * PI)) * 255;
+                stroke(r, g, b, alpha);
 
-                stroke(c);
-                noFill();
+                const sx = circleSize * (1 + mid * 0.55 + (beatActive ? beatLevel * 0.18 : 0));
+                const sy = circleSize * (1 + high * 0.28 + (beatActive ? beatLevel * 0.14 : 0));
+
                 beginShape();
                 for (let vi = 0; vi < vertexCnt; vi++) {
-                    let thetaV = map(vi, 0, vertexCnt, 0, TWO_PI);
-                    let x = circleCenter.x + cos(thetaV) * circleSize * (1 + mid * 0.9 + beatLevel * 0.3);
-                    let y = circleCenter.y + sin(thetaV) * circleSize * (1 + high * 0.2 + beatLevel * 0.2);
-                    vertex(x, y);
+                    const thetaV = (vi / vertexCnt) * TWO_PI;
+                    vertex(cx + cos(thetaV) * sx, cy + sin(thetaV) * sy);
                 }
                 endShape(CLOSE);
             }
         }
-
-        function updateCntByMusic() {
-            let normalizedChange = 0; // 在函数开始时声明变量
-            
-            try {
-                let spectrum = fft.analyze();
-                
-                // 获取不同频段的能量
-                bass = fft.getEnergy("bass") / 255;
-                mid = fft.getEnergy("mid") / 255;
-                high = fft.getEnergy("treble") / 255;
-
-                // 计算旋律变化速度
-                if (lastSpectrum.length > 0) {
-                    let totalChange = 0;
-                    let count = 0;
-                    
-                    // 计算中高频范围内的频率变化
-                    for (let i = 0; i < spectrum.length; i++) {
-                        let freq = fft.getFreq(i);
-                        if (freq >= MELODY_RANGE[0] && freq <= MELODY_RANGE[1]) {
-                            // 增加高频段的权重
-                            let weight = map(freq, MELODY_RANGE[0], MELODY_RANGE[1], 1, 1.5);
-                            totalChange += Math.abs(spectrum[i] - lastSpectrum[i]) * weight;
-                            count++;
-                        }
-                    }
-                    
-                    // 计算平均变化率
-                    melodyChangeRate = count > 0 ? totalChange / count / 255 : 0;
-                    
-                    // 保存历史记录
-                    melodyHistory.push(melodyChangeRate);
-                    if (melodyHistory.length > MELODY_HISTORY_LENGTH) {
-                        melodyHistory.shift();
-                    }
-                }
-                lastSpectrum = spectrum.slice();
-
-                // 计算平均旋律变化速度（使用加权平均，最近的变化权重更大）
-                let avgMelodyChange = 0;
-                let totalWeight = 0;
-                if (melodyHistory.length > 0) {
-                    for (let i = 0; i < melodyHistory.length; i++) {
-                        let weight = (i + 1) / melodyHistory.length; // 越新的数据权重越大
-                        avgMelodyChange += melodyHistory[i] * weight;
-                        totalWeight += weight;
-                    }
-                    avgMelodyChange = avgMelodyChange / totalWeight;
-                }
-
-                // 节奏检测
-                let level = fft.getEnergy(20, 200) / 255;
-                beatLevel = level;
-                
-                // 保存能量历史
-                levelHistory.push(level);
-                if (levelHistory.length > 60) {
-                    levelHistory.shift();
-                }
-
-                // 计算平均能量
-                let sum = 0;
-                for (let i = 0; i < levelHistory.length; i++) {
-                    sum += levelHistory[i];
-                }
-                let average = sum / levelHistory.length;
-
-                // 检测节奏
-                beatCutoff *= beatDecayRate;
-                beatCutoff = Math.max(average * 1.5, beatCutoff);
-
-                if (level > beatCutoff && level > beatThreshold) {
-                    beatDetected = true;
-                    beatTime = frameCount;
-                    // 突然增加圆圈数量
-                    circleCnt = MAX_CIRCLE_CNT;
-                } else {
-                    beatDetected = false;
-                }
-
-                // 节奏后的渐变效果
-                if (!beatDetected) {
-                    let timeSinceLastBeat = frameCount - beatTime;
-                    if (timeSinceLastBeat < beatHoldFrames) {
-                        // 保持最大值一小段时间
-                        circleCnt = MAX_CIRCLE_CNT;
-                    } else {
-                        // 使用音乐能量和旋律变化的组合来影响圆圈数量
-                        let energy = (beatLevel * 0.4 + mid * 0.3 + high * 0.3);
-                        let melodyInfluence = avgMelodyChange * 0.5; // 旋律变化也影响圈层数量
-                        
-                        // 结合能量和旋律变化
-                        let targetCircles = map(energy + melodyInfluence, 0, 1.5, MIN_CIRCLE_CNT, MAX_CIRCLE_CNT);
-                        
-                        // 使用平滑的过渡
-                        circleCnt = int(lerp(circleCnt, targetCircles, 0.15));
-                        
-                        // 使用旋律变化速度来控制顶点数量
-                        let targetVertices = map(melodyInfluence, 0, 1, MAX_VERTEX_CNT, MIN_VERTEX_CNT);
-                        
-                        // 使用更慢的过渡速度
-                        vertexCnt = int(lerp(vertexCnt, targetVertices, 0.15));
-                    }
-                }
-
-                // 确保值在有效范围内，并确保顶点数为整数
-                circleCnt = constrain(circleCnt, MIN_CIRCLE_CNT, MAX_CIRCLE_CNT);
-                vertexCnt = constrain(Math.round(vertexCnt), MIN_VERTEX_CNT, MAX_VERTEX_CNT);
-
-                // 调试输出
-                console.log('Melody Change:', normalizedChange.toFixed(3), 'Vertices:', vertexCnt);
-
-            } catch (err) {
-                console.error('FFT分析错误:', err);
-                circleCnt = MIN_CIRCLE_CNT;
-                vertexCnt = MIN_VERTEX_CNT;
-            }
-        }
-
-        function getCenterByTheta(theta, time, scale) {
-            let x = cos(theta) * (0.6 + 0.2 * cos(theta * 6.0 + cos(theta * 8.0 + time))) * scale;
-            let y = sin(theta) * (0.6 + 0.2 * cos(theta * 6.0 + cos(theta * 8.0 + time))) * scale;
-            return createVector(x, y);
-        }
-
-        function getSizeByTheta(theta, time, scale) {
-            return scale * (0.2 + 0.12 * cos(theta * 9.0 - time * 2.0));
-        }
-
-        function getColorByTheta(theta, time) {
-            let th = 8.0 * theta + time * 2.0;
-            // 使用音频频率影响颜色
-            let r = 0.6 + 0.4 * cos(th + bass * PI);
-            let g = 0.6 + 0.4 * cos(th - PI / 3 + mid * PI);
-            let b = 0.6 + 0.4 * cos(th - PI * 2.0 / 3.0 + high * PI);
-            let alpha = map(circleCnt, MIN_CIRCLE_CNT, MAX_CIRCLE_CNT, 150, 30);
-            return color(r * 255, g * 255, b * 255, alpha);
-        }
-
-        function windowResized() {
-            resizeCanvas(windowWidth, windowHeight);
-        }
     </script>
 </body>
-</html>
 
+</html>

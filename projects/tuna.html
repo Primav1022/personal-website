@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 
 <head>
-    <script src="../js/protect.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>吐纳 breath - Project Details</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <title>To Have a Breath (吐纳) — Xuechen Li</title>
+    <link rel="stylesheet" href="../css/style.css?v=20270102-clean10">
     <link rel="stylesheet" href="../css/grid.css">
     <link rel="stylesheet" href="../css/bootstrap.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../css/icomoon.css">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1W3ERG64BN"></script>
@@ -19,16 +17,187 @@
       gtag('js', new Date());
       gtag('config', 'G-1W3ERG64BN');
     </script>
+    <style id="silk-critical">
+      html,body{background:#fdfeff}
+      #silk-transition{position:fixed;inset:0;z-index:9999;background:#fdfeff;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:1;transition:opacity .48s cubic-bezier(.22,1,.36,1),visibility .48s linear}
+      #silk-transition.is-hidden{opacity:0;visibility:hidden}
+      #silk-transition.is-leaving{opacity:1;visibility:visible;pointer-events:all;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
+    </style>
+    <style>
+      .tuna-page {
+        max-width: 1020px;
+        margin: 0 auto !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "PingFang SC", "Archivo", sans-serif;
+      }
+      .tuna-back {
+        display: inline-block;
+        margin-bottom: 1.25rem;
+        font-size: 0.875rem;
+        color: #64748b;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .tuna-back:hover { color: #18181b; text-decoration: none; }
+      .tuna-title {
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        font-weight: 500;
+        color: #18181b;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin: 0 0 0.4rem;
+      }
+      .tuna-subtitle {
+        font-size: 1rem;
+        font-weight: 300;
+        color: #64748b;
+        margin: 0 0 1.25rem;
+      }
+      .tuna-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.75rem;
+        padding: 0.85rem 0;
+        margin-bottom: 1.75rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.22);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+        font-size: 0.84rem;
+        color: #525b68;
+      }
+      .tuna-meta strong {
+        font-weight: 500;
+        color: #18181b;
+        margin-right: 0.3rem;
+      }
+      .tuna-video-wrap {
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #0d0d0f;
+        margin-bottom: 2.25rem;
+      }
+      .tuna-video-wrap video {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .tuna-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+        gap: 2.25rem;
+        align-items: start;
+        margin-bottom: 2.5rem;
+      }
+      .tuna-section-title {
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: #18181b;
+        margin: 0 0 0.7rem;
+        letter-spacing: 0.01em;
+      }
+      .tuna-section-title + p,
+      .tuna-copy p {
+        font-size: 0.98rem;
+        line-height: 1.72;
+        color: #27272a;
+        margin: 0 0 1rem;
+      }
+      .tuna-copy h2 {
+        margin-top: 1.75rem;
+      }
+      .tuna-copy h2:first-child {
+        margin-top: 0;
+      }
+      .tuna-quote {
+        margin: 1rem 0 1.25rem;
+        padding-left: 1rem;
+        border-left: 2px solid #cbd5e1;
+        color: #475569;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        font-style: italic;
+      }
+      .tuna-poster {
+        width: 100%;
+        display: block;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+      }
+      .tuna-caption {
+        margin-top: 0.55rem;
+        font-size: 0.8rem;
+        color: #64748b;
+        line-height: 1.45;
+      }
+      .tuna-boards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+      }
+      .tuna-boards figure {
+        margin: 0;
+      }
+      .tuna-boards img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: #ffffff;
+      }
+      .tuna-refs {
+        margin: 0.5rem 0 0;
+        padding-left: 1.15rem;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: #475569;
+      }
+      .tuna-refs li {
+        margin-bottom: 0.4rem;
+      }
+      .tuna-block {
+        margin-bottom: 2rem;
+      }
+      @media (max-width: 768px) {
+        .tuna-split,
+        .tuna-boards {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+      }
+    </style>
 </head>
 
 <body>
-    <div class="preloader">
-        <div class="preloader__wrap">
-            <div class="circle-pulse">
-                <div class="circle-pulse__1"></div>
-                <div class="circle-pulse__2"></div>
-            </div>
-            <div class="preloader__progress"><span></span></div>
+    <div id="silk-transition" class="silk-transition" aria-hidden="true">
+        <div class="silk-transition__bar"></div>
+        <div class="silk-transition__aurora">
+            <div class="silk-transition__orb silk-transition__orb--1"></div>
+            <div class="silk-transition__orb silk-transition__orb--2"></div>
+            <div class="silk-transition__orb silk-transition__orb--3"></div>
+        </div>
+        <div class="silk-transition__leaves">
+            <span class="silk-transition__leaf silk-transition__leaf--1">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="primav-leaf-1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4ea898"/><stop offset="100%" stop-color="#7fd4b6"/></linearGradient></defs>
+                    <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-1)" fill-opacity="0.88"/>
+                    <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+                </svg>
+            </span>
+            <span class="silk-transition__leaf silk-transition__leaf--2">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="primav-leaf-2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#5b9ec9"/><stop offset="100%" stop-color="#7cc9c2"/></linearGradient></defs>
+                    <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-2)" fill-opacity="0.88"/>
+                    <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+                </svg>
+            </span>
+            <span class="silk-transition__leaf silk-transition__leaf--3">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="primav-leaf-3" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c75c7"/><stop offset="100%" stop-color="#c388bc"/></linearGradient></defs>
+                    <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-3)" fill-opacity="0.88"/>
+                    <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+                </svg>
+            </span>
         </div>
     </div>
 
@@ -41,30 +210,85 @@
             <ul>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../cv.html">CV</a></li>
-                <li><a href="../projects.html">Projects</a></li>
+                <li><a href="../projects.html" class="is-active">Portfolio</a></li>
                 <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../blog.html">Blog</a></li>
             </ul>
         </nav>
 
-        <p style="text-align: center; margin: 0.5rem 0 0; font-size: 0.8125rem;"><a href="../projects.html">← All projects</a></p>
-
         <main class="content-project">
-            <div class="project-details" style="position: relative; z-index: 11;">
-                <div class="project-header">
-                    <h1><strong><em>吐纳 breath</em></strong></h1>
-                    <img src="../assets/images/image_010.jpg" alt="吐纳 breath" style="width: 100%; margin: 20px 0;">
-                    <p>Year：2021.</p>
+            <article class="project-details tuna-page">
+                <a class="tuna-back" href="../projects.html">← All projects</a>
+                <h1 class="tuna-title">To Have a Breath <span style="font-weight: 300; color: #64748b;">(吐纳)</span></h1>
+                <p class="tuna-subtitle">An experimental ink-wash animated short inspired by Daoist philosophy and the beauty of uncertainty.</p>
+
+                <div class="tuna-meta">
+                    <span><strong>Year</strong> 2021</span>
+                    <span><strong>Duration</strong> 1 min 02 s</span>
+                    <span><strong>Role</strong> Director, Animation, Compositing, Original Score</span>
+                    <span><strong>Tools</strong> Procreate · After Effects · Premiere Pro · Adobe Audition</span>
                 </div>
-            </div>
-            <footer class="footer">© 2027 by Primav</footer>
+
+                <div class="tuna-video-wrap">
+                    <video controls playsinline preload="metadata" poster="../assets/images/tuna/video_poster.jpg">
+                        <source src="../assets/videos/tuna_breath.mp4" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+                </div>
+
+                <section class="tuna-split">
+                    <div class="tuna-copy">
+                        <h2 class="tuna-section-title">Design Concept</h2>
+                        <p>Drawing from personal interests, elective coursework, and long-standing reading habits, this short film interprets the act of breathing through the lens of Daoist philosophy.</p>
+                        <blockquote class="tuna-quote">“Exhaling the old and inhaling the new” (吹呴呼吸，吐故纳新) — <em>Zhuangzi · Ke Yi</em></blockquote>
+                        <p>Here, breath is treated as a quiet renewal of the self: letting go of what is stale, resting, and opening oneself to a new state of being. The animation dwells on the million possibilities that unfold within a single breath, celebrating the quiet beauty of uncertainty. Because that perspective once brought me vitality during periods of anxiety and setback, I hoped to translate the encouragement I found in <em>Zhuangzi</em> into a visual experience that might offer comfort and resilience to viewers as well.</p>
+
+                        <h2 class="tuna-section-title">Design Process &amp; Craft</h2>
+                        <p>Every frame was hand-drawn in Procreate and composited in After Effects. Rather than relying on filters or third-party plugins, the visual language, storyboards, and motion timing were developed from scratch. For the butterfly sequences and several complex camera angles, simple 3D blockouts were built first and then rotoscoped into ink brushwork. The entire soundtrack and sound design were recorded and performed personally on acoustic instruments.</p>
+                    </div>
+                    <figure style="margin: 0;">
+                        <img class="tuna-poster" src="../assets/images/tuna/poster_ink.jpg" alt="To Have a Breath ink-wash title poster">
+                        <figcaption class="tuna-caption">Title poster combining hand-drawn ink washes and negative space.</figcaption>
+                    </figure>
+                </section>
+
+                <section class="tuna-block">
+                    <h2 class="tuna-section-title" style="margin-bottom: 1rem;">Storyboard &amp; Sequence Frames</h2>
+                    <div class="tuna-boards">
+                        <figure>
+                            <img src="../assets/images/tuna/storyboard.jpg" alt="Storyboard panels for To Have a Breath">
+                            <figcaption class="tuna-caption">Storyboard — opening sequence, butterfly transitions, and breath rhythm studies.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="../assets/images/tuna/sequences.jpg" alt="Sequence screenshots for To Have a Breath">
+                            <figcaption class="tuna-caption">Key sequence frames — transformation of flora, water, giant fish, and returning silhouette.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="tuna-block">
+                    <h2 class="tuna-section-title">Research &amp; References</h2>
+                    <p style="font-size: 0.95rem; line-height: 1.7; color: #27272a; margin-bottom: 0.75rem;">
+                        Background research centered on <em>liubai</em> (negative space) in Eastern ink art alongside classical Daoist and poetic texts, including <em>Zhuangzi</em> (annotated edition: <em>Ke Yi</em> &amp; <em>Qi Wu Lun</em>), <em>Classic of Mountains and Seas</em> (<em>Shan Hai Jing</em>), and <em>Nine Songs</em> (<em>Chu Ci · Jiu Ge</em>), as well as visual studies of literary ink painting:
+                    </p>
+                    <ul class="tuna-refs">
+                        <li>Deng, X. (2021). “A Brief Analysis of the Dialectical Relationship Between Humanity and Divinity in <em>Zhuangzi</em>.” <em>Jin Gu Wen Chuang</em>, (15), 26–27, 36.</li>
+                        <li>Liu, W. (2021). “Images of Scattered Wood (<em>Sanmu</em>): Visual Expressions of the <em>Sanmu</em> Spirit in Literati Painting.” <em>Journal of North University of China (Social Science Edition)</em>, (03), 18–26.</li>
+                    </ul>
+                </section>
+
+                <section class="tuna-block" style="margin-bottom: 0;">
+                    <h2 class="tuna-section-title">Reflection</h2>
+                    <p style="font-size: 0.95rem; line-height: 1.72; color: #475569; margin: 0;">
+                        Making this piece deepened my appreciation for expressive clarity within a short runtime—balancing personal voice, pacing, and technical craft. Grounding every transition, brushstroke, and sound cue in direct handwork reminded me how digital media technology can serve quiet, sincere storytelling.
+                    </p>
+                </section>
+            </article>
         </main>
+        <footer class="footer">© 2027 by Primav</footer>
     </div>
 
-    <script src="../js/1.js"></script>
-    <script src="../js/animation.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/jquery-3.4.1.min.js"></script>
-    <script src="../js/plugins.js"></script>
+    <script src="../js/1.js?v=20270102-clean8"></script>
 </body>
 
 </html>

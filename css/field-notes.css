@@ -1,6 +1,21 @@
+.field-notes-card {
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 14px;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field-notes-card:hover {
+  box-shadow: none !important;
+  border-color: rgba(100, 116, 139, 0.42);
+  background: rgba(255, 255, 255, 0.35);
+}
+
 .field-notes-card .news-item__image-wrap {
   height: auto;
   aspect-ratio: 3 / 1;
+  border-radius: 14px 14px 0 0;
 }
 
 .field-notes-card .cover {
@@ -13,24 +28,47 @@
 }
 
 .field-notes-card .news-item__caption .title {
-  font-family: "Merriweather", Georgia, serif;
-  font-size: clamp(1.25rem, 2.1vw, 1.55rem);
-  line-height: 1.28;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "PingFang SC", "Archivo", sans-serif;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 500;
+  color: #18181b;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
   margin-bottom: 0.45rem;
+}
+
+.field-notes-card .news-item__caption .title a {
+  color: #18181b;
+  text-decoration: none;
+}
+
+.field-notes-card .news-item__caption .title a:hover {
+  color: #4a5794;
 }
 
 .field-notes-card .news-item__caption p {
   font-size: 0.95rem;
   line-height: 1.55;
+  color: #525b68;
   margin-bottom: 0;
+}
+
+.field-notes-card .news-item__date {
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 .field-notes .project-header h1 {
   max-width: 24ch;
-  font-family: "Merriweather", Georgia, serif;
-  font-size: clamp(1.85rem, 4.7vw, 3.35rem);
-  font-weight: 700;
-  line-height: 1.18;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "PingFang SC", "Archivo", sans-serif;
+  font-size: clamp(1.8rem, 4.2vw, 2.85rem);
+  font-weight: 500;
+  color: #18181b;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
   text-wrap: balance;
 }
 
@@ -66,12 +104,17 @@
 }
 
 .field-notes h2 {
-  font-family: "Merriweather", Georgia, serif;
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "PingFang SC", "Archivo", sans-serif;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 500;
+  color: #18181b;
 }
 
 .field-notes h3 {
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "PingFang SC", "Archivo", sans-serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.28rem);
+  font-weight: 500;
+  color: #27272a;
 }
 
 .field-notes section > .field-note-meta + h2 {
@@ -80,9 +123,9 @@
 
 .field-notes .lead,
 .field-notes blockquote {
-  font-family: "Merriweather", Georgia, serif;
-  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-  line-height: 1.65;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "PingFang SC", "Archivo", sans-serif;
+  font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+  line-height: 1.7;
 }
 
 .field-notes figure {

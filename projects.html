@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>关于primav</title>
-    <link rel="stylesheet" href="css/style.css?v=20270102-clean7">
+    <link rel="stylesheet" href="css/style.css?v=20270102-clean10">
     <link rel="stylesheet" href="css/grid.css">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <!-- 按顺序加载所需库 -->
@@ -21,9 +21,46 @@
     <link rel="stylesheet" href="css/icomoon.css">
     <!-- 加载 jQuery -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style id="silk-critical">
+      html,body{background:#fdfeff}
+      #silk-transition{position:fixed;inset:0;z-index:9999;background:#fdfeff;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;opacity:1;transition:opacity .48s cubic-bezier(.22,1,.36,1),visibility .48s linear}
+      #silk-transition.is-hidden{opacity:0;visibility:hidden}
+      #silk-transition.is-leaving{opacity:1;visibility:visible;pointer-events:all;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
+    </style>
 </head>
 
 <body>
+    <div id="silk-transition" class="silk-transition" aria-hidden="true">
+        <div class="silk-transition__bar"></div>
+        <div class="silk-transition__aurora">
+            <div class="silk-transition__orb silk-transition__orb--1"></div>
+            <div class="silk-transition__orb silk-transition__orb--2"></div>
+            <div class="silk-transition__orb silk-transition__orb--3"></div>
+        </div>
+        <div class="silk-transition__leaves">
+            <span class="silk-transition__leaf silk-transition__leaf--1">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="primav-leaf-1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4ea898"/><stop offset="100%" stop-color="#7fd4b6"/></linearGradient></defs>
+                    <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-1)" fill-opacity="0.88"/>
+                    <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+                </svg>
+            </span>
+            <span class="silk-transition__leaf silk-transition__leaf--2">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="primav-leaf-2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#5b9ec9"/><stop offset="100%" stop-color="#7cc9c2"/></linearGradient></defs>
+                    <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-2)" fill-opacity="0.88"/>
+                    <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+                </svg>
+            </span>
+            <span class="silk-transition__leaf silk-transition__leaf--3">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="primav-leaf-3" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c75c7"/><stop offset="100%" stop-color="#c388bc"/></linearGradient></defs>
+                    <path d="M19.5 4.5C13.2 4.5 7.2 7.6 5.4 13.4C4.7 15.6 5.0 17.8 5.6 18.4C6.2 19.0 8.4 19.3 10.6 18.6C16.4 16.8 19.5 10.8 19.5 4.5Z" fill="url(#primav-leaf-3)" fill-opacity="0.88"/>
+                    <path d="M4.5 19.5C7.8 16.2 11.6 12.6 16.2 8.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.82"/>
+                </svg>
+            </span>
+        </div>
+    </div>
     <!-- 添加预加载器 -->
     <div class="preloader">
         <div class="preloader__wrap">
@@ -48,7 +85,7 @@
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="cv.html">CV</a></li>
-                <li><a href="projects.html">Projects</a></li>
+                <li><a href="projects.html">Portfolio</a></li>
                 <li><a href="publications.html">Publications</a></li>
                 <li><a href="blog.html">Blog</a></li>
             </ul>
@@ -130,9 +167,8 @@
                         <!-- Item 1 -->
                         <figure class="gallery-grid__item category-concept" data-sort-priority="9" data-project-year="2025.9" data-project-year-label="2025.9">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2025.9</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/image_001.png"
-                                    data-zoom alt="" />
+<a href="projects/IdeoPhys.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/image_001.png?v=ideophyz"
+                                    alt="IdeoPhyz" /></a>
                             </div>
                             <!-- 期刊标签 -->
                             <!-- <div class="publication-tag" style="position: absolute; top: 10px; right: 10px; background: rgba(220, 53, 69, 0.95); color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; z-index: 999;">
@@ -140,7 +176,7 @@
                             </div> -->
                             <figcaption class="gallery-grid__caption">
                                 <h4 class="title gallery-grid__title">
-                                    <a href="projects/IdeoPhys.html" class="project-link">IdeoPhys</a>
+                                    <a href="projects/IdeoPhys.html" class="project-link">IdeoPhyz</a>
                                 </h4>
                                 <span class="gallery-grid__category">Research</span>
                             </figcaption>
@@ -149,9 +185,7 @@
                         <!-- Item 2 -->
                         <figure class="gallery-grid__item category-concept" data-sort-priority="3" data-project-year="2026.1" data-project-year-label="2026.1">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2026.1</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/image_002.png"
-                                    data-zoom alt="" />
+<a href="projects/AI_for_ShaanXi_Papercutting.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/image_002.png" alt="" /></a>
                             </div>
                             <!-- 期刊标签 -->
                             <div class="publication-tag" style="position: absolute; top: 10px; right: 10px; background: rgba(255, 193, 7, 0.95); color: #1f2328; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; z-index: 999;">
@@ -170,9 +204,7 @@
                         <!-- Item 3 - New Project -->
                         <figure class="gallery-grid__item category-concept" data-sort-priority="4" data-project-year="2025.10" data-project-year-label="2025.10">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2025.10</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/viviclay_logo版-封面.jpg"
-                                    data-zoom alt="ViviClay项目封面" />
+<a href="projects/3d_ceramic_paint_with_animation.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/viviclay_logo版-封面.jpg" alt="ViviClay项目封面" /></a>
                             </div>
                             <!-- 期刊标签 -->
                             <div class="publication-tag" style="position: absolute; top: 10px; right: 10px; background: rgba(0, 123, 255, 0.95); color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; z-index: 999;">
@@ -190,9 +222,7 @@
                         <!-- Item - PatternMate -->
                         <figure class="gallery-grid__item category-concept" data-sort-priority="0" data-project-year="2027.1" data-project-year-label="2027">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2027</span>
-<img class="gallery-grid__image cover lazyload" style="object-fit: cover; object-position: center; background: white;" src="./assets/images/patternmate_cover.jpg"
-                                    data-zoom alt="PatternMate: Manufacturing-Oriented Apparel Personalization" />
+<a href="https://qlab-tongji.github.io/PatternMate/" target="_blank" rel="noopener" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" style="object-fit: cover; object-position: center; background: white;" src="./assets/images/patternmate_cover.jpg" alt="PatternMate: Manufacturing-Oriented Apparel Personalization" /></a>
                             </div>
                             <!-- 期刊标签 -->
                             <div class="publication-tag" style="position: absolute; top: 10px; right: 10px; background: rgba(220, 53, 69, 0.95); color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; z-index: 999;">
@@ -209,9 +239,7 @@
                         <!-- Item - CreativeFlow -->
                         <figure class="gallery-grid__item category-concept" data-sort-priority="1" data-project-year="2026.5" data-project-year-label="2026.5">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2026.5</span>
-<img class="gallery-grid__image cover lazyload" style="object-fit: cover; object-position: center; background: white;" src="./assets/images/creativeflow_arxiv_teaser.png"
-                                    data-zoom alt="CreativeFlow benchmark for analogical creativity in 3D" />
+<a href="projects/CreativeFlow.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" style="object-fit: cover; object-position: center; background: white;" src="./assets/images/creativeflow_arxiv_teaser.png" alt="CreativeFlow benchmark for analogical creativity in 3D" /></a>
                             <div class="publication-tag" style="position: absolute; top: 10px; right: 10px; background: rgba(111, 66, 193, 0.95); color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; z-index: 1105;">
                                 SIGGRAPH Asia 2026
                             </div>
@@ -224,12 +252,10 @@
                             </figcaption>
                         </figure>
 
-                        <!-- Item - AI driven design-by-analogy -->
+                        <!-- Item - AI driven creativity method -->
                         <figure class="gallery-grid__item category-concept" data-sort-priority="2" data-project-year="2026.4" data-project-year-label="2026.4">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2026.4</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/dba.png"
-                                    data-zoom alt="AI driven design-by-analogy" />
+<a href="projects/AI_driven_design_by_analogy.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/dba.png" alt="AI driven creativity method" /></a>
                             </div>
                             <!-- 期刊标签 -->
                             <div class="publication-tag" style="position: absolute; top: 10px; right: 10px; background: rgba(220, 53, 69, 0.95); color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; z-index: 999;">
@@ -237,8 +263,7 @@
                             </div>
                             <figcaption class="gallery-grid__caption">
                                 <h4 class="title gallery-grid__title">
-                                    <a href="projects/AI_driven_design_by_analogy.html" class="project-link">
-                                        AI driven design-by-analogy</a>
+                                    <a href="projects/AI_driven_design_by_analogy.html" class="project-link">AI driven creativity method</a>
                                 </h4>
                                 <span class="gallery-grid__category">Research</span>
                             </figcaption>
@@ -247,9 +272,7 @@
                         <!-- Item 4 -->
                         <figure class="gallery-grid__item category-design" data-sort-priority="9" data-project-year="2021" data-project-year-label="2021">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2021</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/image_03.png"
-                                    data-zoom alt="" />
+<a href="projects/City_of_Sky.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/image_03.png" alt="" /></a>
                             </div>
                             <figcaption class="gallery-grid__caption">
                                 <h4 class="title gallery-grid__title">
@@ -262,9 +285,7 @@
                         <!-- Item 4 -->
                         <figure class="gallery-grid__item category-design" data-sort-priority="9" data-project-year="2024" data-project-year-label="2024">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2024</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/image_003.png"
-                                    data-zoom alt="" />
+<a href="projects/TianDiFengYue.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/image_003.png" alt="" /></a>
                             </div>
                             <figcaption class="gallery-grid__caption">
                                 <h4 class="title gallery-grid__title">
@@ -277,9 +298,7 @@
                         <!-- Item 5 -->
                         <figure class="gallery-grid__item category-design" data-sort-priority="9" data-project-year="2021" data-project-year-label="2021">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2021</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/image_004.png"
-                                    data-zoom alt="" />
+<a href="projects/Digital_Human_Teahouse.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/image_004.png" alt="" /></a>
                             </div>
                             <figcaption class="gallery-grid__caption">
                                 <h4 class="title gallery-grid__title">
@@ -292,9 +311,7 @@
                         <!-- Item 5.5 - Herbal Universe -->
                         <figure class="gallery-grid__item category-design" data-sort-priority="9" data-project-year="2023" data-project-year-label="2023">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2023</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/herbalverse-06-06.png"
-                                    data-zoom alt="Herbal Universe" />
+<a href="projects/Herbal_Universe.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/herbalverse-06-06.png" alt="Herbal Universe" /></a>
                             </div>
                             <figcaption class="gallery-grid__caption">
                                 <h4 class="title gallery-grid__title">
@@ -307,9 +324,8 @@
                         <!-- Item 6 -->
                         <figure class="gallery-grid__item category-life" data-sort-priority="9" data-project-year="2022" data-project-year-label="2022">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2022</span>
-<img class="gallery-grid__image cover lazyload"
-                                    src="./assets/images/20190903103411833.gif" data-zoom alt="" />
+<a href="projects/Music_with_Math.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload"
+                                    src="./assets/images/20190903103411833.gif" alt="" /></a>
                             </div>
                             <figcaption class="gallery-grid__caption">
                                 <h4 class="title gallery-grid__title">
@@ -322,9 +338,7 @@
                         <!-- Item 7 -->
                         <figure class="gallery-grid__item category-concept" data-sort-priority="9" data-project-year="2025.3" data-project-year-label="2025.3">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2025.3</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/image_007.png"
-                                    data-zoom alt="" />
+<a href="projects/Dual_Perspective_Visualization.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/image_007.png" alt="" /></a>
                             </div>
                             <!-- 期刊标签
                             <div class="publication-tag" style="position: absolute; top: 10px; right: 10px; background: rgba(255, 193, 7, 0.95); color: black; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; z-index: 999;">
@@ -342,9 +356,7 @@
                         <!-- Item 8 -->
                         <figure class="gallery-grid__item category-design" data-sort-priority="9" data-project-year="2023" data-project-year-label="2023">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2023</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/image_008.png"
-                                    data-zoom alt="" />
+<a href="projects/Visualization_of_the_Twenty-Four_Solar_Terms.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/image_008.png" alt="" /></a>
                             </div>
                             <figcaption class="gallery-grid__caption">
                                 <h4 class="title gallery-grid__title">
@@ -358,9 +370,7 @@
                         <!-- Item 9 -->
                         <figure class="gallery-grid__item category-life" data-sort-priority="9" data-project-year="2025.3" data-project-year-label="2025.3">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2025.3</span>
-<img class="gallery-grid__image cover lazyload" src="./assets/images/image_009.png"
-                                    data-zoom alt="" />
+<a href="projects/Lora_of_Primav_style.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/image_009.png" alt="" /></a>
                             </div>
                             <figcaption class="gallery-grid__caption">
                                 <h4 class="title gallery-grid__title">
@@ -373,9 +383,7 @@
                          <!-- Item 10 -->
                          <figure class="gallery-grid__item category-life" data-sort-priority="9" data-project-year="2021" data-project-year-label="2021">
                             <div class="gallery-grid__image-wrap">
-                                <span class="project-year-tag">2021</span>
-                                <img class="gallery-grid__image cover lazyload" src="./assets/images/image_010.jpg"
-                                    data-zoom alt="" />
+<a href="projects/tuna.html" class="gallery-grid__cover-link" style="display:block;width:100%;height:100%;"><img class="gallery-grid__image cover lazyload" src="./assets/images/image_010.jpg" alt="" /></a>
                             </div>
                             <figcaption class="gallery-grid__caption">
                                 <h4 class="title gallery-grid__title">
@@ -390,12 +398,9 @@
 
                     </div>
                 </div>
-                <!-- Footer -->
-                <footer class="footer">© 2027 by Primav</footer>
             </div>
-
-    </div>
-    </main>
+        </main>
+        <footer class="footer">© 2027 by Primav</footer>
     </div>
 
     <!-- 在底部加载你的脚本 -->
@@ -432,9 +437,9 @@
             });
         })();
     </script>
-    <script src="js/1.js"></script>
+    <script src="js/1.js?v=20270102-clean8"></script>
     <script src="js/animation.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20270102-clean8"></script>
     <script src="js/jquery-3.4.1.min.js"></script>
     <script src="js/plugins.js"></script>
     <script src="js/plugins-demo.js"></script>

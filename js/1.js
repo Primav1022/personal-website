@@ -836,11 +836,11 @@ const CONFIG = {
       veil.classList.add('is-leaving');
       setTimeout(() => {
         window.location.href = url;
-      }, 310);
+      }, 260);
     }
 
-    // Smoothly lift the white veil shortly after mount
-    setTimeout(hideVeil, 420);
+    // Smoothly lift the white veil once the page is ready (no pre-veil flash)
+    setTimeout(hideVeil, 240);
 
     // Handle bfcache back/forward navigation cleanly
     window.addEventListener('pageshow', (e) => {
