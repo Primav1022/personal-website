@@ -1,54 +1,48 @@
 /*
  * ============================================================================
  * 白底全息等高线地形背景 (White-Background Holographic Terrain)
- * ============================================================================
- * 【调参指南】
- * 1. 直接修改下方 CONFIG 里的数值保存并刷新网页即可生效；
- * 2. 在网页上按键盘 【G】 键，可随时呼出/隐藏右上角「中文实时滑块调参面板」，
- *    边拖滑块边看实时效果，调满意后点击面板底部「复制 CONFIG 代码」粘贴回此处即可！
- * 3. 在网页空白处【双击鼠标】，可立即手动切换到下一个机位视角。
+ * 直接修改下方 CONFIG 数值保存刷新即可生效（页面空白处双击可手动切机位）
  * ============================================================================
  */
 
 const CONFIG = {
-  // ---------------- 1. 条带粗细与等高线外观 ----------------
-  ribbonWidth: 0.02,          // 彩色主条带基础宽度（推荐 0.04 ~ 0.30，越大条带越宽）
-  ribbonPulseWidth: 0.11,     // 条带随能量脉冲额外加宽的幅度（推荐 0.0 ~ 0.20，0 为不随脉冲变宽）
-  contourDensity: 4.6,        // 等高线层数密集度（推荐 2.5 ~ 12.0，越小条带越疏越宽，越大越密越细）
-  subContourCount: 5,         // 每两条彩色主带之间的细灰副等高线条数（整数 0 ~ 8，0 为隐藏细线）
-  subContourOpacity: 0.35,    // 细副等高线的清晰度/不透明度（推荐 0.0 ~ 0.75）
-  ribbonGlow: 0.28,           // 彩色条带边缘柔和光晕强度（推荐 0.0 ~ 0.65）
+  // 1. 条带粗细与等高线外观
+  ribbonWidth: 0.02,          // 彩色主条带基础宽度
+  ribbonPulseWidth: 0.11,     // 条带随能量脉冲额外加宽的幅度
+  contourDensity: 4.6,        // 等高线层数密集度
+  subContourCount: 5,         // 每两条彩色主带之间的细灰副等高线条数
+  subContourOpacity: 0.35,    // 细副等高线不透明度
+  ribbonGlow: 0.28,           // 彩色条带边缘柔和光晕强度
 
-  // ---------------- 2. 流动与脉动速度节律 ----------------
-  terrainFlowSpeed: 0.054,    // 地形整体向前推进的速度（推荐 0.005 ~ 0.10，越小越慢）
-  hillMorphSpeed: 0.022,      // 山峰自身缓慢起伏变形的速度（推荐 0.0 ~ 0.04）
-  contourClimbSpeed: 0.036,   // 等高线沿山坡持续爬升的速度（推荐 0.0 ~ 0.15）
-  contourBreathAmp: 0.075,    // 等高线「呼吸式」往复脉动的幅度（推荐 0.0 ~ 0.15）
-  contourBreathSpeed: 1.1,    // 等高线呼吸脉动的频率快慢（推荐 0.15 ~ 2.5）
-  colorFlowSpeed: 0.002,      // 颜色与亮暗脉冲沿线条流动的速度（推荐 0.005 ~ 0.12）
+  // 2. 流动与脉动速度节律
+  terrainFlowSpeed: 0.054,    // 地形整体向前推进速度
+  hillMorphSpeed: 0.022,      // 山峰自身起伏变形速度
+  contourClimbSpeed: 0.036,   // 等高线沿山坡爬升速度
+  contourBreathAmp: 0.075,    // 等高线呼吸式往复脉动幅度
+  contourBreathSpeed: 1.10,   // 等高线呼吸脉动快慢
+  colorFlowSpeed: 0.002,      // 颜色脉冲流动速度
 
-  // ---------------- 3. 地形高低起伏形态 ----------------
-  elevationScale: 2.05,       // 地形整体高低落差（推荐 0.8 ~ 3.5，越小地形越平缓、液态色块越大）
-  valleyDepth: 0.4,           // 主峡谷沟壑深度（推荐 0.10 ~ 0.80）
-  detailScale: 0.3,           // 小山脊 S 型弯曲褶皱丰富度（推荐 0.05 ~ 0.45）
+  // 3. 地形高低起伏形态
+  elevationScale: 2.05,       // 地形整体高低总落差
+  valleyDepth: 0.40,          // 主峡谷沟壑深度
+  detailScale: 0.21,          // 小山脊褶皱丰富度
 
-  // ---------------- 4. 色彩风格 ----------------
-  saturation: 0.5,            // 彩色条带峰值饱和度（0.30 ~ 1.0）
-  lightness: 0.58,            // 彩色条带核心明度（推荐 0.38 ~ 0.65；白底上数值越小颜色越浓郁，越大越浅粉）
-  hueScale: 0.72,             // 彩虹色跨度（推荐 0.15 ~ 1.5；越小越趋于单一色系，越大彩虹色越丰富）
-  hueOffset: 0.32,            // 主色相偏移（0.0 ~ 1.0；当 hueScale 调小时，可拖动它选定专属蓝紫/青绿/粉橙色系）
+  // 4. 色彩风格
+  saturation: 0.45,           // 色彩饱和度
+  lightness: 0.58,            // 色彩明度
+  hueScale: 0.52,             // 彩虹色跨度
+  hueOffset: 0.41,            // 主色相偏移
 
-  // ---------------- 5. 视角景深虚化 & 多机位切换 ----------------
-  bokehStrength: 1.6,         // 光学景深虚化倍率（0.0 为关闭虚化，推荐 0.4 ~ 2.2）
-  autoFocusBreath: 1.65,      // 镜头自动呼吸变焦幅度（0.0 为固定焦点，推荐 0.5 ~ 2.5）
-  autoSwitchView: true,       // 是否自动轮换 4 个机位视角（true 开启 / false 锁定当前视角）
-  viewSwitchIntervalSec: 13,  // 多视角自动切换间隔（秒，推荐 6 ~ 20）
-  defaultViewIndex: 0,        // 初始默认机位（0: 中央峡谷纵深, 1: 高空俯视等高岛, 2: 斜向山脊, 3: 倾斜航拍）
+  // 5. 视角景深虚化 & 多机位切换
+  bokehStrength: 1.60,        // 光学景深虚化强度
+  autoFocusBreath: 1.65,      // 镜头自动呼吸变焦幅度
+  autoSwitchView: true,       // 是否自动轮换 4 个机位视角
+  viewSwitchIntervalSec: 13,  // 自动切换间隔（秒）
+  defaultViewIndex: 0,        // 初始默认机位（0~3）
 
-  // ---------------- 6. 鼠标交互与调试面板 ----------------
-  mouseParallax: 1,           // 鼠标移动 3D 视差强度（推荐 0.0 ~ 2.2）
-  mouseRipple: 0.2,           // 鼠标滑过局部地形隆起高度（推荐 0.0 ~ 0.50）
-  showDebugPanel: false       // 是否默认打开右上角中文调参面板（也可随时在网页按键盘 G 键开关）
+  // 6. 鼠标视差与局部起伏
+  mouseParallax: 1.0,         // 鼠标移动 3D 视差强度
+  mouseRipple: 0.20           // 鼠标滑过局部地形隆起高度
 };
 
 (function () {
@@ -83,9 +77,6 @@ const CONFIG = {
 
     const MAX_DEPTH = 16.0;
 
-    // =========================================================================
-    // PASS 1: 3D Terrain Shader (all tunable via CONFIG uniforms)
-    // =========================================================================
     const terrainVertSrc = `
       precision highp float;
       attribute vec2 aGrid;
@@ -324,9 +315,6 @@ const CONFIG = {
       }
     `;
 
-    // =========================================================================
-    // PASS 2: 36-Tap Golden-Angle Vogel Disk Bokeh + White Fade Overlay
-    // =========================================================================
     const postVertSrc = `
       precision highp float;
       attribute vec2 aQuad;
@@ -493,7 +481,6 @@ const CONFIG = {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
 
-    // Uniform locations
     const loc = {
       aGrid: gl.getAttribLocation(terrainProg, 'aGrid'),
       uTime: gl.getUniformLocation(terrainProg, 'uTime'),
@@ -537,13 +524,9 @@ const CONFIG = {
     };
 
     const VIEWS = [
-      // 0: 中央峡谷纵深
       { pos: [-2.15, 2.22, 0.0], rot: [-0.66, -Math.PI * 0.5, 0.0], focus: 2.65, aperture: 0.0072, maxBlur: 0.016, parallax: 0.28 },
-      // 1: 高空俯视等高岛
       { pos: [2.4, 4.05, 0.15], rot: [-1.36, -Math.PI * 0.5, 0.0], focus: 3.90, aperture: 0.0078, maxBlur: 0.016, parallax: 0.34 },
-      // 2: 斜向山脊扫视
       { pos: [-1.35, 2.00, -2.45], rot: [-0.62, -2.12, 0.0], focus: 2.80, aperture: 0.0075, maxBlur: 0.016, parallax: 0.24 },
-      // 3: 倾斜航拍视角
       { pos: [-1.65, 2.18, 1.80], rot: [-0.68, -1.08, 0.42], focus: 2.70, aperture: 0.0075, maxBlur: 0.016, parallax: 0.24 }
     ];
 
@@ -586,8 +569,7 @@ const CONFIG = {
       lastSwitchTime = performance.now() * 0.001;
     }
 
-    window.addEventListener('dblclick', (e) => {
-      if (e.target && e.target.closest && e.target.closest('#holo-debug-panel')) return;
+    window.addEventListener('dblclick', () => {
       triggerViewChange(viewIndex + 1);
     });
 
@@ -612,121 +594,6 @@ const CONFIG = {
     window.addEventListener('mouseleave', () => {
       mouse.active = 0;
     });
-
-    // =========================================================================
-    // 中文实时滑块调参面板（按 G 键开关，或 CONFIG.showDebugPanel = true）
-    // =========================================================================
-    function initDebugPanel() {
-      const panel = document.createElement('div');
-      panel.id = 'holo-debug-panel';
-      Object.assign(panel.style, {
-        position: 'fixed',
-        top: '72px',
-        right: '16px',
-        width: '310px',
-        maxHeight: 'calc(100vh - 96px)',
-        overflowY: 'auto',
-        zIndex: '10000',
-        padding: '14px 16px',
-        borderRadius: '14px',
-        background: 'rgba(18, 20, 28, 0.88)',
-        backdropFilter: 'blur(14px)',
-        WebkitBackdropFilter: 'blur(14px)',
-        color: '#f1f5f9',
-        fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif',
-        fontSize: '12px',
-        boxShadow: '0 14px 36px rgba(0, 0, 0, 0.25)',
-        display: CONFIG.showDebugPanel ? 'block' : 'none'
-      });
-
-      const header = document.createElement('div');
-      header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.12);';
-      header.innerHTML = '<strong style="font-size:13px;">全息地形实时调参 (按 G 隐藏)</strong>';
-      const nextBtn = document.createElement('button');
-      nextBtn.textContent = '切机位';
-      nextBtn.style.cssText = 'background:#3b82f6;color:#fff;border:none;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;';
-      nextBtn.onclick = () => triggerViewChange(viewIndex + 1);
-      header.appendChild(nextBtn);
-      panel.appendChild(header);
-
-      const controls = [
-        ['彩色条带基础宽度', 'ribbonWidth', 0.02, 0.35, 0.005],
-        ['脉冲加宽幅度', 'ribbonPulseWidth', 0.0, 0.25, 0.005],
-        ['等高线层数密度', 'contourDensity', 2.0, 14.0, 0.1],
-        ['细副等高线条数', 'subContourCount', 0, 8, 1],
-        ['细副等高线清晰度', 'subContourOpacity', 0.0, 0.8, 0.01],
-        ['条带边缘光晕', 'ribbonGlow', 0.0, 0.7, 0.01],
-        ['地形推进速度', 'terrainFlowSpeed', 0.0, 0.12, 0.002],
-        ['山峰变形速度', 'hillMorphSpeed', 0.0, 0.05, 0.001],
-        ['等高线爬升速度', 'contourClimbSpeed', 0.0, 0.18, 0.002],
-        ['呼吸脉动幅度', 'contourBreathAmp', 0.0, 0.16, 0.005],
-        ['呼吸脉动快慢', 'contourBreathSpeed', 0.05, 2.5, 0.05],
-        ['色彩脉冲流动速度', 'colorFlowSpeed', 0.0, 0.12, 0.002],
-        ['地形高低总落差', 'elevationScale', 0.6, 3.8, 0.05],
-        ['小山脊褶皱丰富度', 'detailScale', 0.02, 0.5, 0.01],
-        ['色彩饱和度', 'saturation', 0.2, 1.0, 0.01],
-        ['色彩明度(越小越浓)', 'lightness', 0.32, 0.70, 0.01],
-        ['彩虹色跨度', 'hueScale', 0.1, 1.6, 0.02],
-        ['主色相偏移', 'hueOffset', 0.0, 1.0, 0.01],
-        ['景深虚化强度', 'bokehStrength', 0.0, 2.5, 0.05],
-        ['自动切换间隔(秒)', 'viewSwitchIntervalSec', 4.0, 25.0, 0.5]
-      ];
-
-      controls.forEach(([label, key, min, max, step]) => {
-        const row = document.createElement('div');
-        row.style.marginBottom = '8px';
-        const top = document.createElement('div');
-        top.style.cssText = 'display:flex;justify-content:space-between;margin-bottom:2px;color:#cbd5e1;';
-        const valSpan = document.createElement('span');
-        valSpan.style.fontFamily = 'monospace';
-        valSpan.textContent = Number(CONFIG[key]).toFixed(step >= 1 ? 0 : step >= 0.05 ? 2 : 3);
-        top.innerHTML = `<span>${label}</span>`;
-        top.appendChild(valSpan);
-
-        const input = document.createElement('input');
-        input.type = 'range';
-        input.min = min;
-        input.max = max;
-        input.step = step;
-        input.value = CONFIG[key];
-        input.style.cssText = 'width:100%;accent-color:#6366f1;cursor:pointer;';
-        input.oninput = () => {
-          CONFIG[key] = parseFloat(input.value);
-          valSpan.textContent = Number(CONFIG[key]).toFixed(step >= 1 ? 0 : step >= 0.05 ? 2 : 3);
-        };
-
-        row.appendChild(top);
-        row.appendChild(input);
-        panel.appendChild(row);
-      });
-
-      const copyBtn = document.createElement('button');
-      copyBtn.textContent = '复制当前 CONFIG 代码';
-      copyBtn.style.cssText = 'width:100%;margin-top:8px;padding:7px 10px;border:none;border-radius:8px;background:#6366f1;color:#fff;font-weight:600;cursor:pointer;';
-      copyBtn.onclick = () => {
-        const lines = ['const CONFIG = {'];
-        Object.keys(CONFIG).forEach((k) => {
-          const v = typeof CONFIG[k] === 'number' ? Number(CONFIG[k].toFixed(4)) : CONFIG[k];
-          lines.push(`  ${k}: ${JSON.stringify(v)},`);
-        });
-        lines.push('};');
-        navigator.clipboard.writeText(lines.join('\n')).then(() => {
-          copyBtn.textContent = '已复制！直接粘贴回 js/1.js 顶部即可';
-          setTimeout(() => { copyBtn.textContent = '复制当前 CONFIG 代码'; }, 2200);
-        });
-      };
-      panel.appendChild(copyBtn);
-      document.body.appendChild(panel);
-
-      window.addEventListener('keydown', (e) => {
-        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
-        if (e.key === 'g' || e.key === 'G') {
-          panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
-        }
-      });
-    }
-
-    initDebugPanel();
 
     let aspect = 1.6;
     function resize() {
@@ -757,7 +624,6 @@ const CONFIG = {
       lastTime = now;
       const elapsed = now - startTime;
 
-      // Auto view switching driven dynamically by CONFIG
       if (CONFIG.autoSwitchView && transitionState === 'idle' && !initialReveal) {
         if (now - lastSwitchTime >= Math.max(3.0, CONFIG.viewSwitchIntervalSec)) {
           triggerViewChange(viewIndex + 1);
@@ -879,7 +745,7 @@ const CONFIG = {
       const activeFocus = Math.max(0.9, currentView.focus + focusOffsetCur);
       gl.uniform1f(postLoc.uFocus, activeFocus);
       gl.uniform1f(postLoc.uAperture, currentView.aperture * CONFIG.bokehStrength);
-      gl.uniform1f(postLoc.uMaxBlur, currentView.maxBlur * Math.min(1.6, Math.max(0.0, CONFIG.bokehStrength)));
+      gl.uniform1f(postLoc.uMaxBlur, currentView.maxBlur * Math.min(1.8, Math.max(0.0, CONFIG.bokehStrength)));
       gl.uniform1f(postLoc.uAspect, aspect);
       gl.uniform1f(postLoc.uOverlayAlpha, overlayAlpha);
 

@@ -2413,3 +2413,47 @@ html {
     gap: 0.5rem;
   }
 }
+
+/* Clean, understated muted gradient replacing harsh default blue */
+.profile-intro h1:not(.title--h1) {
+  background: linear-gradient(95deg, #1f2937 0%, #3d6b7d 52%, #685d96 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.intro-text a {
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(95deg, #2d7a7e 0%, #4e5ba6 52%, #7d5b96 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-bottom: 1px solid rgba(94, 106, 168, 0.25);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.intro-text a:hover {
+  text-decoration: none;
+  border-bottom-color: rgba(94, 106, 168, 0.72);
+  opacity: 0.85;
+}
+
+.cv-download {
+  background: linear-gradient(105deg, #356f78 0%, #4f5ca3 55%, #6e5a96 100%);
+  box-shadow: 0 4px 14px rgba(79, 92, 163, 0.20);
+}
+
+.cv-download:hover {
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(79, 92, 163, 0.28);
+}
+
+.social-links .social-link {
+  color: #4b5563;
+}
+
+.social-links .social-link:hover {
+  color: #4f5ca3;
+}
