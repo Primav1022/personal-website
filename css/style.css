@@ -2733,8 +2733,15 @@ html {
 }
 
 .timeline__item::before {
-  background-color: #4f5ca3;
-  box-shadow: 0 0 0 3px rgba(79, 92, 163, 0.18);
+  background-color: #18181b;
+  box-shadow: none;
+  height: 9px;
+  width: 9px;
+  left: -4.5px;
+}
+
+.main-column {
+  min-width: 0;
 }
 
 .timeline__title {
